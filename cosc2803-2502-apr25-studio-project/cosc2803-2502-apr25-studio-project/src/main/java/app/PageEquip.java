@@ -20,8 +20,8 @@ import java.sql.Statement;
  * @author Timothy Wiley, 2023. email: timothy.wiley@rmit.edu.au
  * @author Santha Sumanasekara, 2021. email: santha.sumanasekara@rmit.edu.au
  */
-public class PageEquip implements Handler {
-
+//public class PageEquip implements Handler {
+/* 
     // URL of this page relative to http://localhost:7001/
     public static final String URL = "/equipment.html";
 
@@ -74,7 +74,7 @@ public class PageEquip implements Handler {
         // Add Div for page Content
         html = html + "<div class='content'>";
 
-        /*------------------------Global information - eye catching ---------------------- */
+        /*------------------------Global information - eye catching ---------------------- *//*
         int totalData = jdbc.getTotalDataCont(); 
         int totalStations = jdbc.getTotalWeatherStations();
         int totalYears = jdbc.getTotalYearSpan();
@@ -165,4 +165,4 @@ public class PageEquip implements Handler {
         context.html(html);
     }
 
-}
+}*/

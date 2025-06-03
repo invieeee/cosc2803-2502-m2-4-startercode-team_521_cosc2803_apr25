@@ -1,20 +1,21 @@
 /* External CSS style file */
+/*https://coolors.co/193b38-214f4b-4a7667-86b091-c2eaba-daf2d5-f1faef*/
 
 * {
    box-sizing: border-box;
 }
 
 body {
-   font-family: Arial;
+   font-family: 'arial';
    padding: 10px;
-   background: #f1f1f1;
+   background: #173633;
 }
 
 /* Header (div) formatting */
 .header {
-   padding: 10px;
+   padding: 10vh;
    text-align: center;
-   background-color: #cccccc;
+   background-color: #B9D7BB;
    color: #000000;
 }
 
@@ -32,7 +33,7 @@ img.top-image {
 /* Style the top navigation bar */
 .topnav {
    overflow: hidden;
-   background-color: #333;
+   background-color: #1D4542;
  }
  
  /* Style the topnav links */
@@ -47,13 +48,16 @@ img.top-image {
  
  /* Change color on hover */
  .topnav a:hover {
-   background-color: #ddd;
+   background-color: #4A7667;
    color: black;
  }
  
  /* Style the content */
  .content {
-   background-color: #ddd;
+   display: flex;
+   flex-direction: column;
+   text-align: center;
+   background-color: #E6F6E2;
    padding: 10px;
  }
  
@@ -61,4 +65,49 @@ img.top-image {
  .footer {
    background-color: #cccccc;
    padding: 10px;
+ }
+
+ /*------------------PageEquip Unique Elements------------------------*/
+
+ .mainCards{
+   display: flex;
+   flex-direction: row;
+   justify-content: space-between;
+   padding: 10px;
+   padding-bottom: 25px;
+ }
+
+ .mainSubCard{
+   display: flex;
+   flex-direction: column;
+   text-align: center;
+   width: 32%;
+   padding: 10px;
+   background-color: rgb(220, 243, 221);
+   box-shadow: 0px 0px 10px 6px rgba(112, 112, 112, 0.75);
+   -webkit-box-shadow: 0px 0px 10px 6px rgba(112, 112, 112, 0.75);
+   -moz-box-shadow: 0px 0px 10px 6px rgba(112, 112, 112, 0.75);
+   border-radius: 10px;
+ }
+
+ .mainSubCard > h1 { 
+   font-size: 50px;
+ }
+
+ td, th { 
+   padding: 10px;
+ }
+
+ th { 
+   background-color: #B9D7BB;
+ }
+
+ td:first-child {
+  text-align: center;
+}
+ 
+ table{
+  width: 90%;
+  margin-left: auto; 
+  margin-right: auto;
  }

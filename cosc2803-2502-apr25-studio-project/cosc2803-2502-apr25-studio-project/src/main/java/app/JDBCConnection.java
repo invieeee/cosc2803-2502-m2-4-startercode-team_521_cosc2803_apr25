@@ -20,14 +20,17 @@ import java.sql.Statement;
 
 public class JDBCConnection {
 
-    // Name of database file (contained in database folder)
-    public static final String DATABASE = "jdbc:sqlite:database/climate.db";
+    // Name of database file (contained in database folder) (TESTING FILE)
+    public static final String DATABASE = "jdbc:sqlite:cosc2803-2502-apr25-studio-project/cosc2803-2502-apr25-studio-project/database/climateTesting.db";
 
+    //name of database file (contained in database folder) (ACTUAL FILE)
+    //public static final String DATABASE = "jdbc:sqlite:cosc2803-2502-apr25-studio-project/cosc2803-2502-apr25-studio-project/database/climate.db";
     /**
      * This creates a JDBC Object so we can keep talking to the database
      */
     public JDBCConnection() {
         System.out.println("Created JDBC Connection Object");
+        //System.out.println("Current working directory: " + System.getProperty("user.dir"));
     }
 
     /**
@@ -90,5 +93,222 @@ public class JDBCConnection {
         return flags;
     }
 
+    public ArrayList<description> getDescriptions() {
+        // Create the ArrayList of FlagQuality objects to return
+        // Create an array called flags
+        ArrayList<description> data = new ArrayList<description>();
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            // put in a timeout incase the db is not running
+            statement.setQueryTimeout(30);
+
+            // The SQL Query to be executed 
+            String query = "select * from Descriptions;";
+            
+            // Put the SQL results into a result set
+            ResultSet results = statement.executeQuery(query);
+
+            // Process all of the results
+            while (results.next()) {
+                // Lookup the columns we need
+                String dataset     = results.getString("dataset");
+                String desc  = results.getString("description");
+
+                // Create an FLAG Object
+                description descObj = new description(dataset, desc);
+
+                // Add the FLAG object to the flags array
+                data.add(descObj);
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the countries
+        return data;
+    }
+   
+    public int getTotalDataCont() {
+        // Create the ArrayList of FlagQuality objects to return
+        // Create an array called flags
+        int data = 0;
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            // put in a timeout incase the db is not running
+            statement.setQueryTimeout(30);
+
+            // The SQL Query to be executed 
+            String query = """
+                            select ceiling(((
+                                count(Precipitation) + Count(RainDaysNum) + count(RainDaysMeasure) + Count(Evaporation) +
+                                count(EvaporationDaysNum) + Count(MaxTemp) + count(MaxTempDays) + Count(MinTemp) +
+                                count(MinTempDays) + Count(Sunshine) + 
+                                count(Humid00) + count(Humid03) + count(Humid06) + count(Humid09) + 
+                                count(Humid12) + count(Humid15) + count(Humid18) + count(Humid21) +  
+                                count(OKTA00) + count(OKTA03) + count(OKTA06) + count(OKTA09) +    
+                                count(OKTA12) + count(OKTA15) + count(OKTA18) + count(OKTA21))/10000000.0)) * 10
+                            from weatherstation;
+                           
+                           """ 
+
+            ;
+            
+            // Put the SQL results into a result set
+            ResultSet results = statement.executeQuery(query);
+
+            // Process all of the results
+            data = results.getInt(1);
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the countries
+        return data;
+    }
+    
+    public int getTotalWeatherStations() {
+        // Create the ArrayList of FlagQuality objects to return
+        // Create an array called flags
+        int data = 0;
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            // put in a timeout incase the db is not running
+            statement.setQueryTimeout(30);
+
+            // The SQL Query to be executed 
+            String query = """
+                            select count(site) from location;
+                           
+                           """ 
+
+            ;
+            
+            // Put the SQL results into a result set
+            ResultSet results = statement.executeQuery(query);
+
+            // Process all of the results
+            data = results.getInt(1);
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the countries
+        return data;
+    }
+    
+    public int getTotalYearSpan() {
+        // Create the ArrayList of FlagQuality objects to return
+        // Create an array called flags
+        int data = 0;
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            // put in a timeout incase the db is not running
+            statement.setQueryTimeout(30);
+
+            // The SQL Query to be executed 
+            String query = """
+                            select max([year ]) - min([year ]) from dateTime;
+                           
+                           """ 
+
+            ;
+            
+            // Put the SQL results into a result set
+            ResultSet results = statement.executeQuery(query);
+
+            // Process all of the results
+            data = results.getInt(1);
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the countries
+        return data;
+    }
     // TODO: Add your required methods here
 }

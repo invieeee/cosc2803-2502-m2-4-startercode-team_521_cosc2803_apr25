@@ -40,7 +40,7 @@ public class App {
         // All webpages are listed here as GET pages
         app.get(PageIndex.URL, new PageIndex());
         // app.get(PageMission.URL, new PageMission());
-        // app.get(PageEquip.URL, new PageEquip());
+        app.get(PageEquip.URL, new PageEquip());
         // app.get(PageST2A.URL, new PageST2A());
         // app.get(PageST2B.URL, new PageST2B());
         // app.get(PageST2C.URL, new PageST2C());

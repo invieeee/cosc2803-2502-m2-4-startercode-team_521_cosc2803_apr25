@@ -62,7 +62,7 @@ public class PageIndex implements Handler {
         html = html + """
             <div class='header'>
                 <h1>
-                    <img src='logo.png' class='top-image' alt='RMIT logo' height='75'>
+                    <img src='OzClimate-logo.png' class='top-image' alt='Ozclimate logo' height='75'>
                     Homepage
                 </h1>
             </div>

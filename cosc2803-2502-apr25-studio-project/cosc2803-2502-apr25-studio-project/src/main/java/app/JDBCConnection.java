@@ -21,10 +21,10 @@ import java.sql.Statement;
 public class JDBCConnection {
 
     // Name of database file (contained in database folder) (TESTING FILE)
-    //public static final String DATABASE = "jdbc:sqlite:cosc2803-2502-apr25-studio-project/cosc2803-2502-apr25-studio-project/database/climateTesting.db";
+    public static final String DATABASE = "jdbc:sqlite:cosc2803-2502-apr25-studio-project/cosc2803-2502-apr25-studio-project/database/climateTesting.db";
 
     //name of database file (contained in database folder) (ACTUAL FILE)
-    public static final String DATABASE = "jdbc:sqlite:database/climate.db";
+    //public static final String DATABASE = "cosc2803-2502-apr25-studio-project/cosc2803-2502-apr25-studio-project/database/climate.db";
     /**
      * This creates a JDBC Object so we can keep talking to the database
      */

@@ -71,17 +71,54 @@ public class PageIndex implements Handler {
         // Add Div for page Content
         html = html + "<div class='content'>";
 
-        // Add HTML for the page content
+        // Add HTML for the description about website
         html = html + """
-            <h1>Climate Change</h1>
-            <p>Homepage content</p>
+            <h1>Anthropomorphic Climate Change</h1>
+            <div class = "layout1">
+                <div class="hometext">
+                    <p>Based on the World Meteorological Organization (WMO), climate change is defined as the changes 
+                    in climate that can be determined by the change or variance of climate metrics over a period of time. 
+                    The causes for climate change are not simple. Some of these causes could be internal or external factors 
+                    such as changes in the solar cycle or volcanic eruptions.</p>
+                    <p>Anthropomorphic climate change in specific is known as human-induced climate change. It happens due to 
+                    human activities influencing climate trends. Examples of some of these human activities are burning fossil 
+                    fuels, deforestation, land use change, livestock management, fertilisation of soil, waste management and 
+                    industrial processes. Anthropomorphic climate change has rapidly increased the changes in several climate metrics. 
+                    Some of these signifiers that will be covered in this website are increased minimum and maximum temperatures over 
+                    time, increased rainfall as more water enters the atmosphere, increased humidity, and etc.</p>
+                </div>
+                <div class="homeimages">
+                    <img src="https://www.globalreporting.org/media/blrifqjg/climate-change-drought.jpg" class="DroughtPic" alt="drought"></img>
+                    <img src="https://www.epa.gov/system/files/styles/gallery_medium/private/images/2022-11/ella-ivanescu-JbfhNrpQ_dw-unsplash.jpg?h=4456d79c&itok=Xt76mV99" class="PollutionPic"
+                    alt="air pollution"></img>
+                </div>
+            </div>
             """;
+
+        //Add HTML for the year range for available data and highlighted topics
+        html = html + """
+            <div class='DscData'>
+            <p class='YrData'><b>Data is available from the year 1970 to 2020!</b></p>
+            <div class='ContentAv'>
+                <p><b>Content available on this website:</b>
+                <ul> 
+                <li>Our Mission</li>
+                <li>Summary of our data</li>
+                <li>Focus view of climate by weather station</li>
+                <li>Focus view of climate change by climate metric</li>
+                <li>Threats to climate data quality</li>
+                <li>Exploring similarities between weather stations</li>
+                <li>Exploring similarities in Climate Metrics</li>
+                <li>Exploring the impact one metric has on other metrics</li>
+                </p>
+            </div>
+            </div>""";
 
         // Get the ArrayList of Strings of all FLAGs
         ArrayList<String> flagNames = getFlags();
 
         // Add HTML for the FLAG list
-        html = html + "<h2>All quality measurement flags in the climate database</h2>" + "<ul>";
+        html = html + "<h2>All quality measurement flags in the climate database</h2>" + "<ul class='flagnames'>";
 
         // Finally we can print out all of the FLAGs
         for (String name : flagNames) {

@@ -73,8 +73,17 @@ public class PageIndex implements Handler {
 
         // Add HTML for the page content
         html = html + """
-            <h1>Climate Change</h1>
-            <p>Homepage content</p>
+            <h1>Anthropomorphic Climate Change</h1>
+            <p>Based on the World Meteorological Organization (WMO), climate change is defined as the changes 
+            in climate that can be determined by the change or variance of climate metrics over a period of time. 
+            The causes for climate change are not simple. Some of these causes could be internal or external factors 
+            such as changes in the solar cycle or volcanic eruptions.</p>
+            <p>Anthropomorphic climate change in specific is known as human-induced climate change. It happens due to 
+            human activities influencing climate trends. Examples of some of these human activities are burning fossil 
+            fuels, deforestation, land use change, livestock management, fertilisation of soil, waste management and 
+            industrial processes. Anthropomorphic climate change has rapidly increased the changes in several climate metrics. 
+            Some of these signifiers that will be covered in this website are increased minimum and maximum temperatures over 
+            time, increased rainfall as more water enters the atmosphere, increased humidity, and etc.</p>
             """;
 
         // Get the ArrayList of Strings of all FLAGs

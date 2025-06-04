@@ -73,6 +73,7 @@ public class PageIndex implements Handler {
 
         // Add HTML for the page content
         html = html + """
+            <h1>Climate Change</h1>
             <p>Homepage content</p>
             """;
 
@@ -80,7 +81,7 @@ public class PageIndex implements Handler {
         ArrayList<String> flagNames = getFlags();
 
         // Add HTML for the FLAG list
-        html = html + "<h1>All quality measurement flags in the climate database</h1>" + "<ul>";
+        html = html + "<h2>All quality measurement flags in the climate database</h2>" + "<ul>";
 
         // Finally we can print out all of the FLAGs
         for (String name : flagNames) {

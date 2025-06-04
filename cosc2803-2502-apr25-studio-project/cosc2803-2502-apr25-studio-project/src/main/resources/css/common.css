@@ -56,7 +56,7 @@ img.top-image {
  .content {
    display: flex;
    flex-direction: column;
-   text-align: center;
+   text-align: left;
    background-color: #E6F6E2;
    padding: 10px;
  }

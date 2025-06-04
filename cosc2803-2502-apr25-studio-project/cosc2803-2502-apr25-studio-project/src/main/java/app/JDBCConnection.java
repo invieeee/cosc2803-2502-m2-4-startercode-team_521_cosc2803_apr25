@@ -93,7 +93,7 @@ public class JDBCConnection {
         return flags;
     }
 
-    /*public ArrayList<description> getDescriptions() {
+    public ArrayList<description> getDescriptions() {
         // Create the ArrayList of FlagQuality objects to return
         // Create an array called flags
         ArrayList<description> data = new ArrayList<description>();
@@ -309,6 +309,6 @@ public class JDBCConnection {
 
         // Finally we return all of the countries
         return data;
-    }*/
+    }
     // TODO: Add your required methods here
 }

@@ -30,7 +30,7 @@ public class JDBCConnection {
      */
     public JDBCConnection() {
         System.out.println("Created JDBC Connection Object");
-        //System.out.println("Current working directory: " + System.getProperty("user.dir"));
+        System.out.println("Current working directory: " + System.getProperty("user.dir"));
     }
 
     /**

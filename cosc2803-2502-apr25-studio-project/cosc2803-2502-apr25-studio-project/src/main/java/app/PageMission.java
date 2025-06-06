@@ -101,13 +101,27 @@ import java.sql.Statement;
           html = html + "</div>";
 
           JDBCConnection jdbc = new JDBCConnection();
-          html = html + "<div style='display: flex; justify-content: space-between; margin-top: 30px;'>";
-          html = html + jdbc.getPersonaHTML("Barty Green");
-          html = html + jdbc.getPersonaHTML("Bella Lee");
-          html = html + jdbc.getPersonaHTML("Bella Lee");
+          html = html + "<div style='display: flex; justify-content: space-between; gap: 20px; margin-top: 40px;'>";
+          html = html + jdbc.getPersonaHTML("Barty Green", "bartyGreen.png"); 
+          html = html + jdbc.getPersonaHTML("Bella Lee", "bellaLee.png");
+          html = html + jdbc.getPersonaHTML("Cindy Silva", "cindySilva.png");
           html = html + "</div>";
 
-          // Finish the List HTML
+          html = html + "<div style='display: flex; justify-content: space-between; margin-top: 40px;'>";
+          html = html + jdbc.getStudentsHTML("A");
+          html = html + jdbc.getStudentsHTML("B");
+          html = html + jdbc.getStudentsHTML("C");
+
+          html = html + "</div>";
+
+
+
+
+
+
+
+
+          // Finish the List HTML - stop modifying from here
           html = html + "</ul>";
 
           // Close Content div

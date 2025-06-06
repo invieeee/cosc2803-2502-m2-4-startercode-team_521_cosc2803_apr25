@@ -28,6 +28,10 @@ public class PageIndex implements Handler {
 
     @Override
     public void handle(Context context) throws Exception {
+
+        //JDBC Connection without try and catch
+        JDBCConnection jdbc = new JDBCConnection();
+
         // Create a simple HTML webpage in a String
         String html = "<html>";
 
@@ -75,50 +79,46 @@ public class PageIndex implements Handler {
         html = html + """
             <h1>Anthropomorphic Climate Change</h1>
             <div class = "layout1">
-                <div class="hometext">
-                    <p>Based on the World Meteorological Organization (WMO), climate change is defined as the changes 
-                    in climate that can be determined by the change or variance of climate metrics over a period of time. 
-                    The causes for climate change are not simple. Some of these causes could be internal or external factors 
-                    such as changes in the solar cycle or volcanic eruptions.</p>
-                    <p>Anthropomorphic climate change in specific is known as human-induced climate change. It happens due to 
-                    human activities influencing climate trends. Examples of some of these human activities are burning fossil 
-                    fuels, deforestation, land use change, livestock management, fertilisation of soil, waste management and 
-                    industrial processes. Anthropomorphic climate change has rapidly increased the changes in several climate metrics. 
-                    Some of these signifiers that will be covered in this website are increased minimum and maximum temperatures over 
-                    time, increased rainfall as more water enters the atmosphere, increased humidity, and etc.</p>
-                </div>
-                <div class="homeimages">
-                    <img src="https://www.globalreporting.org/media/blrifqjg/climate-change-drought.jpg" class="DroughtPic" alt="drought"></img>
-                    <img src="https://www.epa.gov/system/files/styles/gallery_medium/private/images/2022-11/ella-ivanescu-JbfhNrpQ_dw-unsplash.jpg?h=4456d79c&itok=Xt76mV99" class="PollutionPic"
-                    alt="air pollution"></img>
-                </div>
+                <p>Based on the World Meteorological Organization (WMO), climate change is defined as the changes
+                in climate that can be determined by the change or variance of climate metrics over a period of time. 
+                The causes for climate change are not simple. Some of these causes could be internal or external factors 
+                such as changes in the solar cycle or volcanic eruptions.
+                </br>
+                Anthropomorphic climate change in specific is known as human-induced climate change. It happens due to 
+                human activities influencing climate trends. Examples of some of these human activities are burning fossil 
+                fuels, deforestation, land use change, livestock management, fertilisation of soil, waste management and 
+                industrial processes. Anthropomorphic climate change has rapidly increased the changes in several climate metrics. 
+                Some of these signifiers that will be covered in this website are increased minimum and maximum temperatures over 
+                time, increased rainfall as more water enters the atmosphere, increased humidity, and etc.
+                </br></br>
+                <img src="https://www.globalreporting.org/media/blrifqjg/climate-change-drought.jpg" style='height: 200px;'></img>
+                <img src="https://www.epa.gov/system/files/styles/gallery_medium/private/images/2022-11/ella-ivanescu-JbfhNrpQ_dw-unsplash.jpg?h=4456d79c&itok=Xt76mV99" style="height: 200px;"></img>
+                </p>
             </div>
             """;
 
         //Add HTML for the year range for available data and highlighted topics
         html = html + """
-            <div class='DscData'>
-            <p class='YrData'><b>Data is available from the year 1970 to 2020!</b></p>
-            <div class='ContentAv'>
-                <p><b>Content available on this website:</b>
+            <h2>Data is available from the year 1970 to 2020!</h2>
+            <p><b>Content available on this website:</b>
                 <ul> 
-                <li>Our Mission</li>
-                <li>Summary of our data</li>
-                <li>Focus view of climate by weather station</li>
-                <li>Focus view of climate change by climate metric</li>
-                <li>Threats to climate data quality</li>
-                <li>Exploring similarities between weather stations</li>
-                <li>Exploring similarities in Climate Metrics</li>
-                <li>Exploring the impact one metric has on other metrics</li>
-                </p>
-            </div>
-            </div>""";
+                    <li>Our Mission</li>
+                    <li>Summary of our data</li>
+                    <li>Focus view of climate by weather station</li>
+                    <li>Focus view of climate change by climate metric</li>
+                    <li>Threats to climate data quality</li>
+                    <li>Exploring similarities between weather stations</li>
+                    <li>Exploring similarities in Climate Metrics</li>
+                    <li>Exploring the impact one metric has on other metrics</li>
+                </ul>
+            </p>""";
 
         // Get the ArrayList of Strings of all FLAGs
         ArrayList<String> flagNames = getFlags();
+        //ArrayList<FLAG> flagNames = jdbc.getFlags();
 
         // Add HTML for the FLAG list
-        html = html + "<h2>All quality measurement flags in the climate database</h2>" + "<ul class='flagnames'>";
+        html = html + "<h2>All quality measurement flags in the climate database</h2>" + "<ul>";
 
         // Finally we can print out all of the FLAGs
         for (String name : flagNames) {
@@ -127,6 +127,15 @@ public class PageIndex implements Handler {
 
         // Finish the List HTML
         html = html + "</ul>";
+
+        //Add HTML for weather station with lowest temp
+        String WSLowTemp = jdbc.WSLowTemp();
+        //String WSHighTemp = WSHighTemp();
+        html = html + "<p>Weather station that has the lowest recorded temperature: </p>" + WSLowTemp;
+
+        //Add HTML for weather station with the highest rainfall
+        String WSHighRain = jdbc.WSHighRain();
+        html = html + "<p> weather station that has the highest recorded rainfall measurement: </p>" + WSHighRain;
 
         // Close Content div
         html = html + "</div>";
@@ -198,4 +207,54 @@ public class PageIndex implements Handler {
         // Finally we return all of the flags
         return flags;
     }
+
+    /*public String WSHighTemp() {
+        // Create the ArrayList of FLAG objects to return
+        String WSHighTemp="";
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(JDBCConnection.DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = """
+                        SELECT l.name FROM LOCATION As l
+                        JOIN WEATHERSTATION AS ws ON l.site = ws.stationid
+                        WHERE ws.maxtemp in (
+                        SELECT MAX(maxtemp)
+                        FROM WEATHERSTATION);
+            """;
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+
+            WSHighTemp = results.getString(1);
+            
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the flags
+        return WSHighTemp;
+    }*/
 }

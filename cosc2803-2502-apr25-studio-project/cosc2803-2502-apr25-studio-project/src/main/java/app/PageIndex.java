@@ -75,10 +75,12 @@ public class PageIndex implements Handler {
         // Add Div for page Content
         html = html + "<div class='content'>";
 
+        html = html + "<div style='display: flex; justify-content: space-around; margin-top: 20px;'>";
+        html = html +     "<div style='width: 80%; padding: 20px; border: 2px solid #4CAF50; border-radius: 10px; background-color: #f0f9f0;'>";
+
         // Add HTML for the description about website
         html = html + """
             <h1>Anthropomorphic Climate Change</h1>
-            <div class = "layout1">
                 <p>Based on the World Meteorological Organization (WMO), climate change is defined as the changes
                 in climate that can be determined by the change or variance of climate metrics over a period of time. 
                 The causes for climate change are not simple. Some of these causes could be internal or external factors 
@@ -94,24 +96,33 @@ public class PageIndex implements Handler {
                 <img src="https://www.globalreporting.org/media/blrifqjg/climate-change-drought.jpg" style='height: 200px;'></img>
                 <img src="https://www.epa.gov/system/files/styles/gallery_medium/private/images/2022-11/ella-ivanescu-JbfhNrpQ_dw-unsplash.jpg?h=4456d79c&itok=Xt76mV99" style="height: 200px;"></img>
                 </p>
-            </div>
             """;
+        
+        html = html +"</div>" + "</div>";
+
+        html = html + "<div style='display: flex; justify-content: space-around; margin-top: 20px;'>";
+        html = html +     "<div style='width: 45%; padding: 20px; border: 2px solid #4CAF50; border-radius: 10px; background-color: #f0f9f0;'>";
 
         //Add HTML for the year range for available data and highlighted topics
         html = html + """
             <h2>Data is available from the year 1970 to 2020!</h2>
-            <p><b>Content available on this website:</b>
-                <ul> 
-                    <li>Our Mission</li>
-                    <li>Summary of our data</li>
-                    <li>Focus view of climate by weather station</li>
-                    <li>Focus view of climate change by climate metric</li>
-                    <li>Threats to climate data quality</li>
-                    <li>Exploring similarities between weather stations</li>
-                    <li>Exploring similarities in Climate Metrics</li>
-                    <li>Exploring the impact one metric has on other metrics</li>
-                </ul>
-            </p>""";
+            <h3>Content available on this website:</h3>
+            <ul style='text-align: left;'> 
+                <li>Our Mission</li>
+                <li>Summary of our data</li>
+                <li>Focus view of climate by weather station</li>
+                <li>Focus view of climate change by climate metric</li>
+                <li>Threats to climate data quality</li>
+                <li>Exploring similarities between weather stations</li>
+                <li>Exploring similarities in Climate Metrics</li>
+                <li>Exploring the impact one metric has on other metrics</li>
+            </ul>
+            """;
+        
+        html = html + "</div>" + "</div>";
+
+        html = html + "<div style='display: flex; justify-content: space-around; margin-top: 20px;'>";
+        html = html +     "<div style='width: 45%; padding: 20px; border: 2px solid #4CAF50; border-radius: 10px; background-color: #f0f9f0;'>";
 
         // Get the ArrayList of Strings of all FLAGs
         ArrayList<String> flagNames = getFlags();
@@ -128,14 +139,20 @@ public class PageIndex implements Handler {
         // Finish the List HTML
         html = html + "</ul>";
 
+        html = html + "</div>";
+
+        html = html + "<div style='width: 45%; padding: 20px; border: 2px solid #4CAF50; border-radius: 10px; background-color: #f0f9f0;'>";
+
         //Add HTML for weather station with lowest temp
         String WSLowTemp = jdbc.WSLowTemp();
         //String WSHighTemp = WSHighTemp();
-        html = html + "<p>Weather station that has the lowest recorded temperature: </p>" + WSLowTemp;
+        html = html + "<h3>Weather station that has the lowest recorded temperature: </h3>" + WSLowTemp;
 
         //Add HTML for weather station with the highest rainfall
         String WSHighRain = jdbc.WSHighRain();
-        html = html + "<p> weather station that has the highest recorded rainfall measurement: </p>" + WSHighRain;
+        html = html + "<h3> Weather station that has the highest recorded rainfall measurement: </h3>" + WSHighRain;
+
+        html = html + "</div>" + "</div>";
 
         // Close Content div
         html = html + "</div>";

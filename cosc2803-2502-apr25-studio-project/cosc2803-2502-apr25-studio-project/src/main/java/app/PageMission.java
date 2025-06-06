@@ -74,7 +74,7 @@ import java.sql.Statement;
 
 
           // This example uses JDBC to lookup the measurement flags
-          JDBCConnection jdbc = new JDBCConnection();
+          //JDBCConnection jdbc = new JDBCConnection();
 
           //html = html + "<div class=>Content goes here</div>";
 
@@ -100,9 +100,13 @@ import java.sql.Statement;
           html = html +     "</div>";
           html = html + "</div>";
 
-        
+          JDBCConnection jdbc = new JDBCConnection();
+          html = html + "<div style='display: flex; justify-content: space-between; margin-top: 30px;'>";
+          html = html + jdbc.getPersonaHTML("Barty Green");
+          html = html + jdbc.getPersonaHTML("Bella Lee");
+          html = html + jdbc.getPersonaHTML("Bella Lee");
+          html = html + "</div>";
 
-          
           // Finish the List HTML
           html = html + "</ul>";
 
@@ -118,7 +122,6 @@ import java.sql.Statement;
 
          // Finish the HTML webpage
          html = html + "</body>" + "</html>";
-        
 
          // DO NOT MODIFY THIS
          // Makes Javalin render the webpage

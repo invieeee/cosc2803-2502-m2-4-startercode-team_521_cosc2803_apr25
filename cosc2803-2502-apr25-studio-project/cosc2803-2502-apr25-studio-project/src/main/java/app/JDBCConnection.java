@@ -311,4 +311,70 @@ public class JDBCConnection {
         return data;
     }
     // TODO: Add your required methods here
+
+    public String getPersonaHTML(String name) {
+
+        // Create the ArrayList to return - of Strings for the movie titles
+        String html = "";
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT * FROM Personas WHERE Name = '" + name + "'";
+
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            System.out.println(results);
+
+            if (results.next()) {
+                String personaName = results.getString("Name");
+                int age = results.getInt("Age");
+                String gender = results.getString("Gender");
+                String ethnicity = results.getString("Ethnicity");
+                String background = results.getString("Background");
+                String needs = results.getString("Needs");
+                String goals = results.getString("Goals");
+                String skills = results.getString("SkillsandExperience");
+
+                html = html + "<div style='width: 32%; padding: 20px; border: 2px solid #ccc; border-radius: 10px; background-color: #f9f9f9;'>";
+                html = html + "<h3>" + personaName + "</h3>";
+                html = html + "<p><strong>Age:</strong> " + age + "</p>";
+                html = html + "<p><strong>Gender:</strong> " + gender + "</p>";
+                html = html + "<p><strong>Ethnicity:</strong> " + ethnicity + "</p>";
+                html = html + "<p><strong>Background:</strong> " + background + "</p>";
+                html = html + "<p><strong>Needs:</strong> " + needs + "</p>";
+                html = html + "<p><strong>Goals:</strong> " + goals + "</p>";
+                html = html + "<p><strong>Skills and experience:</strong> " + skills + "</p>";
+                html = html + "</div>";
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the movie titles
+        return html;
+    }
 }

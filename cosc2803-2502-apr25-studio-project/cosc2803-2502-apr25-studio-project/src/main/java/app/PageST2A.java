@@ -145,29 +145,26 @@ public class PageST2A implements Handler {
 
         html = html + "</form>";
 
-        /* Get the Form Data
-         *  from the drop down list
-         * Need to be Careful!!
-         *  If the form is not filled in, then the form will return null!
-        */
-        /*String state_drop = context.formParam("state_drop");
+        //Get the Form Data
+        String state_drop = context.formParam("state_drop");
+        String latStart_textbox = context.formParam("latStart_textbox");
+        String latEnd_textbox = context.formParam("latEnd_textbox");
         // String state_drop = context.queryParam("state_drop");
-        if (state_drop == null) {
+        if (state_drop == null || latStart_textbox == null || latStart_textbox == "" || latEnd_textbox == null || latEnd_textbox 
+        == "") {
             // If NULL, nothing to show, therefore we make some "no results" HTML
-            html = html + "<h2><i>No Results to show for dropbox</i></h2>";
+            html = html + "<h2><i>No Results to shown</i></h2>";
         } else {
             // If NOT NULL, then lookup the movie by type!
-            html = html + outputStates(state_drop);
+            html = html + "<h3>Table 1</h3>";
+            html = html + "<table>";
+            html = html + "<th>site</th>";
+            html = html + "<th>name</th>";
+            html = html + "<th>region</th>";
+            html = html + "<th>latitude</th>";
+            html = html + getWS1HTML(state_drop, latStart_textbox, latEnd_textbox);
+            html = html + "</table>";
         }
-
-        String movietype_textbox = context.formParam("movietype_textbox");
-        if (movietype_textbox == null || movietype_textbox == "") {
-            // If NULL, nothing to show, therefore we make some "no results" HTML
-            html = html + "<h2><i>No Results to show for textbox</i></h2>";
-        } else {
-            // If NOT NULL, then lookup the movie by type!
-            html = html + outputMovies(movietype_textbox);
-        }*/
 
         // Close Content div
         html = html + "</div>";
@@ -186,6 +183,67 @@ public class PageST2A implements Handler {
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
         context.html(html);
+    }
+
+     
+    public String getWS1HTML(String state, String latStart, String latEnd) {
+
+        // Create the ArrayList to return - of Strings for the movie titles
+        String html = "";
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(JDBCConnection.DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT site, name, region, lat FROM location WHERE trim(state) = '"
+                            + state + "' AND (lat BETWEEN +" + latStart + " AND " + latEnd +") GROUP BY site";
+
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            System.out.println(results);
+
+            while (results.next()) {
+                String site = results.getString("site");
+                String name = results.getString("name");
+                String region = results.getString("region");
+                String lat = results.getString("lat");
+
+                html = html + "<tr>";
+                html = html + "<td>" + site + "</td>";
+                html = html + "<td>" + name + "</td>";
+                html = html + "<td>" + region + "</td>";
+                html = html + "<td>" + lat + "</td>";
+                html = html + "</tr>";
+            
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the movie titles
+        return html;
     }
 
 }

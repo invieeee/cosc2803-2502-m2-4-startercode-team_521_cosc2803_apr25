@@ -81,6 +81,22 @@ public class PageST2B implements Handler {
         html = html + "<label>From Station ID:</label><br>";
         html = html + jdbc.getAllStationIDsHTML("startStation");
 
+        html = html + "<br><br><label>To Station ID:</label><br>";
+        html = html + jdbc.getAllStationIDsHTML("endStation");
+
+        //  html = html + "<br><br><label>Start Date:</label><br>";
+        //  html = html + jdbc.getAllDatesHTML("startDate");
+
+        // html = html + "<br><br><label>End Date:</label><br>";
+        // html = html + jdbc.getAllDatesHTML("endDate");
+
+        // html = html + "<br><br><button type='submit'>Go</button>";
+
+        html = html + "</div>";
+        html = html + "</form";
+
+
+
 
 
         

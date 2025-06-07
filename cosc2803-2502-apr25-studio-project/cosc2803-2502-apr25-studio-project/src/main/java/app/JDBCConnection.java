@@ -651,7 +651,7 @@ public class JDBCConnection {
         // Create the ArrayList to return - of Strings for the movie titles
         String html = "";
         
-        html = html + "<div style='margin-bottom: 20px;'>";
+        html = html + "<div style='margin-bottom: 10px; text-align: left;'>";
         html = html + "<label><strong>Select one climate metric:</strong></label><br>";
 
         html = html + "<input type='radio' id='precipitation' name='metric' value='precipitation'>";
@@ -680,7 +680,7 @@ public class JDBCConnection {
         return html;
     }
 
-    
+
 
     
 

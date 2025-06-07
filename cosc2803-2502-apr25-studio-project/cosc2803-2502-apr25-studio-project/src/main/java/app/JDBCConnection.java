@@ -646,6 +646,47 @@ public class JDBCConnection {
         return html;
     }
 
+    public String getClimateMetricsHTML() {
+
+        // Create the ArrayList to return - of Strings for the movie titles
+        String html = "";
+        
+        html = html + "<div style='margin-bottom: 20px;'>";
+        html = html + "<label><strong>Select one climate metric:</strong></label><br>";
+
+        html = html + "<input type='radio' id='precipitation' name='metric' value='precipitation'>";
+        html = html + "<label for='precipitation'>Precipitation</label><br>";
+
+        html = html + "<input type='radio' id='evaporation' name='metric' value='evaporation'>";
+        html = html + "<label for='evaporation'>Evaporation</label><br>";
+
+        html = html + "<input type='radio' id='maxtemp' name='metric' value='maxtemp'>";
+        html = html + "<label for='maxtemp'>Max Temp</label><br>";
+
+        html = html + "<input type='radio' id='mintemp' name='metric' value='mintemp'>";
+        html = html + "<label for='mintemp'>Min Temp</label><br>";
+
+        html = html + "<input type='radio' id='humidity' name='metric' value='humidity'>";
+        html = html + "<label for='humidity'>Humidity</label><br>";
+
+        html = html + "<input type='radio' id='sunshine' name='metric' value='sunshine'>";
+        html = html + "<label for='sunshine'>Sunshine</label><br>";
+
+        html = html + "<input type='radio' id='cloudamount' name='metric' value='cloudamount'>";
+        html = html + "<label for='cloudamount'>Cloud Amount</label><br>";
+
+        html = html + "</div>";
+
+        return html;
+    }
+
+    
+
+    
+
+
+
+
 
 
 

@@ -69,20 +69,44 @@ public class PageST2B implements Handler {
 
         // LEFT SIDE
         html = html + "<div style='display: flex; height: 100vh;'>";
-        html = html + "<div style= 'width: 40%; background-color: #e0f7fa; padding: 20px;'>";
+        html = html + "<div style= 'width: 40%; background-color: #e0f7fa; padding: 20px; position: relative;'>";
         html = html + "<h2>Filter & Sort</h2>";
         //buttons etc. go here:
         html = html + "<form action='/page2B.html' method='get'>";
-        //html = html + "<div style='background-color: #b3d9ff; padding: 20px; width: 45%; float: left;'>";
+        html = html + "<button type='reset' style='position: absolute; top: 10px; right: 10px; '>Reset</button>";
+        
 
         JDBCConnection jdbc = new JDBCConnection();
         html = html + jdbc.getClimateMetricsHTML();
 
-        html = html + "<label>From Station ID:</label><br>";
-        html = html + jdbc.getAllStationIDsHTML("startStation");
+        html = html + "<div style='margin-bottom: 10px; text-align: left;'>";
+        html = html + "<div style='margin: 15px 0;'><strong>Select a range of station IDs:</strong></div>";
+        html = html + "</div>";
 
-        html = html + "<br><br><label>To Station ID:</label><br>";
-        html = html + jdbc.getAllStationIDsHTML("endStation");
+        html = html + "<div style='display: flex; justify-content: flex-start; gap: 5px; margin-left: 10px; margin-bottom: 20px;'>";
+        
+        html = html + jdbc.getAllStationIDsHTML("start station");
+
+        html = html + jdbc.getAllStationIDsHTML("end station");
+        html = html + "</div>";
+
+       html = html + "<button>Add another range +</button>";
+
+        
+       html = html + "<div style='display: flex; gap: 60px; margin-top: 50px; text-align: left;'>";
+       //html = html + "<div style='margin: 15px 0;'><strong>Select start date and end date:</strong></div>";
+       html = html + "<div>";
+       html = html + "<label for='startDate'><strong>Select start date:</strong></label><br>";
+       html = html + "<input type='date' id='startDate' name='startDate' min='1970-01-01' max='2020-12-09' required><br><br>";
+       html = html + "</div>";
+
+       html = html + "<div>";
+       html = html + "<label for='endDate'><strong>Select end date:</strong></label><br>";
+       html = html + "<input type='date' id='endDate' name='endDate' min='1970-01-01' max='2020-12-09'required><br><br>";
+       html = html + "</div>";
+
+       html = html + "</div>";
+
 
         //  html = html + "<br><br><label>Start Date:</label><br>";
         //  html = html + jdbc.getAllDatesHTML("startDate");
@@ -90,17 +114,12 @@ public class PageST2B implements Handler {
         // html = html + "<br><br><label>End Date:</label><br>";
         // html = html + jdbc.getAllDatesHTML("endDate");
 
-        // html = html + "<br><br><button type='submit'>Go</button>";
+         html = html + "<br><br><button type='submit'>GO!</button>";
 
         html = html + "</div>";
         html = html + "</form";
 
 
-
-
-
-        
-        
         html = html + "</div>";
 
         //RIGHT SIDE

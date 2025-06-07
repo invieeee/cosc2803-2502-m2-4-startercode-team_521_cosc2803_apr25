@@ -72,6 +72,10 @@ public class PageST2B implements Handler {
         html = html + "<div style= 'width: 40%; background-color: #e0f7fa; padding: 20px;'>";
         html = html + "<h2>Filter & Sort</h2>";
         //buttons etc. go here:
+        html = html + "<form action='/page2B.html' method='get'>";
+        html = html + "<div style='background-color: #b3d9ff; padding: 20px; width: 45%; float: left;'>";
+
+        //html = html + jdbc.getClimateMetricsHTML();
         
         
         

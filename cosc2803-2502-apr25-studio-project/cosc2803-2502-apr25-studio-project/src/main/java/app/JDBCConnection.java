@@ -531,4 +531,122 @@ public class JDBCConnection {
         // Finally we return all of the movie titles
         return html;
     }
+
+
+    public String getAllStationIDsHTML() {
+
+        // Create the ArrayList to return - of Strings for the movie titles
+        String html = "<label for='stationID'>Select Station ID:</label>";
+        html = html + "<select name='stationID' id='stationID'>";
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT DISTINCT StationID FROM WeatherStation ORDER BY StationID";
+
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            System.out.println(results);
+
+            while (results.next()) {
+                String stationID = results.getString("StationID");
+                html = html + "<option value='" + stationID + "'>" + stationID + "</option>";
+
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+        // Finally we return all of the movie titles
+        html = html + "</select>";
+        return html;
+    }
+
+    public String getAllDatesHTML() {
+
+        // Create the ArrayList to return - of Strings for the movie titles
+        String html = "<label for='startDate'>Start Date:</label>";
+        html = html + "<select name='startDate' id='startDate'>";
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT Date FROM WeatherStation ORDER BY Date";
+
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            System.out.println(results);
+
+            while (results.next()) {
+                String date = results.getString("Date");
+                html = html + "<option value='" + date + "'>" + date + "</option>";
+            }
+
+            html = html + "</select><br><br>";
+            html = html + "<label for='endDate'>End Date:</label>";
+            html = html + "<select name='endDate' id='endDate'>";
+
+            results.beforeFirst();
+
+            results = statement.executeQuery(query);
+            while (results.next()) {
+                String date = results.getString("Date");
+                html = html + "<option value='" + date + "'>" + date + "</option>";
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+        // Finally we return all of the movie titles
+        html = html + "</select>";
+        return html;
+    }
+
+
+
+
 }

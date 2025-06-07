@@ -67,13 +67,34 @@ public class PageST2B implements Handler {
         // Add Div for page Content
         html = html + "<div class='content'>";
 
-        // Add HTML for the page content
-        html = html + """
-            <p>Subtask 2.B page content</p>
-            """;
-
-        // Close Content div
+        // LEFT SIDE
+        html = html + "<div style='display: flex; height: 100vh;'>";
+        html = html + "<div style= 'width: 40%; background-color: #e0f7fa; padding: 20px;'>";
+        html = html + "<h2>Filter & Sort</h2>";
+        //buttons etc. go here:
+        
+        
+        
         html = html + "</div>";
+
+        //RIGHT SIDE
+        html = html + "<div style='width: 60%; padding: 20px;'>";
+        html = html + "<h2>Data Display</h2>";
+
+
+
+        html = html + "</div>";
+
+
+
+        
+        
+        
+            // STOP HERE
+        html = html + "</div>";
+        
+
+        
 
         // Footer
         html = html + """

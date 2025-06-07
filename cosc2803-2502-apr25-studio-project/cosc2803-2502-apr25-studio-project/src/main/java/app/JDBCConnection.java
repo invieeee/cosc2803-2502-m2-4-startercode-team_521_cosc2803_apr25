@@ -533,11 +533,13 @@ public class JDBCConnection {
     }
 
 
-    public String getAllStationIDsHTML() {
+    public String getAllStationIDsHTML(String selectName) {
+        //String html = "<select name='" + selectName + "'>";
+        String html = "";
 
         // Create the ArrayList to return - of Strings for the movie titles
-        String html = "<label for='stationID'>Select Station ID:</label>";
-        html = html + "<select name='stationID' id='stationID'>";
+        //String html = "<label for='stationID'>Select Station ID:</label>";
+        //html = html + "<select name='stationID' id='stationID'>";
 
         // Setup the variable for the JDBC connection
         Connection connection = null;
@@ -557,11 +559,15 @@ public class JDBCConnection {
             ResultSet results = statement.executeQuery(query);
             System.out.println(results);
 
+            html = html + "<label for='" + selectName + "'><strong>Select " + selectName + ":</strong></label><br>";
+            html = html + "<select name='" + selectName + "'id='" + selectName + "'>";
+            
             while (results.next()) {
                 String stationID = results.getString("StationID");
                 html = html + "<option value='" + stationID + "'>" + stationID + "</option>";
-
             }
+
+            html = html + "</select><br><br>";
 
             // Close the statement because we are done with it
             statement.close();
@@ -580,15 +586,15 @@ public class JDBCConnection {
             }
         }
         // Finally we return all of the movie titles
-        html = html + "</select>";
         return html;
     }
 
-    public String getAllDatesHTML() {
+    public String getAllDatesHTML(String selectName) {
+        String html = "";
 
         // Create the ArrayList to return - of Strings for the movie titles
-        String html = "<label for='startDate'>Start Date:</label>";
-        html = html + "<select name='startDate' id='startDate'>";
+        //String html = "<label for='startDate'>Start Date:</label>";
+        //html = html + "<select name='startDate' id='startDate'>";
 
         // Setup the variable for the JDBC connection
         Connection connection = null;
@@ -608,12 +614,17 @@ public class JDBCConnection {
             ResultSet results = statement.executeQuery(query);
             System.out.println(results);
 
+            html = html + "<label for='" + selectName + "'><strong>Select " + selectName + ":</strong></label><br>";
+            html = html + "<select name='" + selectName + "'id='" + selectName + "'>";
+
+
             while (results.next()) {
                 String date = results.getString("Date");
                 html = html + "<option value='" + date + "'>" + date + "</option>";
             }
 
             html = html + "</select><br><br>";
+            
             html = html + "<label for='endDate'>End Date:</label>";
             html = html + "<select name='endDate' id='endDate'>";
 
@@ -679,6 +690,138 @@ public class JDBCConnection {
 
         return html;
     }
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public ArrayList<String> getAllStates() {
         // Create the ArrayList of FlagQuality objects to return

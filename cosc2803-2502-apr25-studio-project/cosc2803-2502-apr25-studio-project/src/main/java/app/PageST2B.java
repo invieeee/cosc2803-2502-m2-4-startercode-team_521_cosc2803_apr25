@@ -78,6 +78,9 @@ public class PageST2B implements Handler {
         JDBCConnection jdbc = new JDBCConnection();
         html = html + jdbc.getClimateMetricsHTML();
 
+        html = html + "<label>From Station ID:</label><br>";
+        html = html + jdbc.getAllStationIDsHTML("startStation");
+
 
 
         

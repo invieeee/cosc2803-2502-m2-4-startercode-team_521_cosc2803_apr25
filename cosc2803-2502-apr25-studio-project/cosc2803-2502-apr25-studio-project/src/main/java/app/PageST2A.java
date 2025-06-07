@@ -69,8 +69,105 @@ public class PageST2A implements Handler {
 
         // Add HTML for the page content
         html = html + """
-            <p>Subtask 2.A page content</p>
+            <p>Use the box below to filter and sort for data: </p>
             """;
+        
+        /* Add HTML for the web form
+         * We are giving two ways here
+         *  - one for a text box
+         *  - one for a drop down
+         * 
+         * Whitespace is used to help us understand the HTML!
+         * 
+         * IMPORTANT! the action specifies the URL for POST!
+         */
+        html = html + "<form action='/page2A.html' method='post'>";
+        
+        html = html + "   <div class='form-group'>";
+        html = html + "      <label for='state_drop'>Select the state (Dropdown)</label>";
+        html = html + "      <select id='state_drop' name='state_drop'>";
+
+        JDBCConnection jdbc = new JDBCConnection();
+        ArrayList<String> states = jdbc.getAllStates();
+
+        for (String state: states) {
+            html = html + "<option>" + state + "</option>";
+        }
+
+        html = html + "      </select>";
+        html = html + "   </div>";
+
+        html = html + "   <div class='form-group'>";
+        html = html + "      <label for='latStart_textbox'>Select the start latitude (Textbox)</label>";
+        html = html + "      <input class='form-control' id='latStart_textbox' name='latStart_textbox'>";
+        html = html + "   </div>";
+
+        html = html + "   <div class='form-group'>";
+        html = html + "      <label for='latitude_textbox'>Select the end latitude (Textbox)</label>";
+        html = html + "      <input class='form-control' id='latEnd_textbox' name='latEnd_textbox'>";
+        html = html + "   </div>";
+
+        html = html + "   <div class='form-group'>";
+        html = html + "      <label for='metric_drop'>Select the metric (Dropdown)</label>";
+        html = html + "      <select id='metric_drop' name='metric_drop'>";
+
+        ArrayList<String> metrics = jdbc.getAllMetrics();
+
+        for (String metric: metrics) {
+            html = html + "<option>" + metric + "</option>";
+        }
+
+        html = html + "      </select>";
+        html = html + "   </div>";
+
+        html = html + "   <div class='form-group'>";
+        html = html + "      <label for='column_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <select id='column_drop' name='column_drop'>";
+
+        for (String metric: metrics) {
+            html = html + "<option>" + metric + "</option>";
+        }
+
+        html = html + "      </select>";
+        html = html + "   </div>";
+
+        html = html + "   <div class='form-group'>";
+        html = html + "      <label for='column_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <select id='column_drop' name='column_drop'>";
+
+        html = html + "<option>ascending</option>";
+        html = html + "<option>descending</option>";
+
+        html = html + "      </select>";
+        html = html + "   </div>";
+
+        html = html + "   <button type='submit'>Submit</button>";
+
+        html = html + "</form>";
+
+        /* Get the Form Data
+         *  from the drop down list
+         * Need to be Careful!!
+         *  If the form is not filled in, then the form will return null!
+        */
+        /*String state_drop = context.formParam("state_drop");
+        // String state_drop = context.queryParam("state_drop");
+        if (state_drop == null) {
+            // If NULL, nothing to show, therefore we make some "no results" HTML
+            html = html + "<h2><i>No Results to show for dropbox</i></h2>";
+        } else {
+            // If NOT NULL, then lookup the movie by type!
+            html = html + outputStates(state_drop);
+        }
+
+        String movietype_textbox = context.formParam("movietype_textbox");
+        if (movietype_textbox == null || movietype_textbox == "") {
+            // If NULL, nothing to show, therefore we make some "no results" HTML
+            html = html + "<h2><i>No Results to show for textbox</i></h2>";
+        } else {
+            // If NOT NULL, then lookup the movie by type!
+            html = html + outputMovies(movietype_textbox);
+        }*/
 
         // Close Content div
         html = html + "</div>";

@@ -636,6 +636,8 @@ public class JDBCConnection {
                 html = html + "<option value='" + date + "'>" + date + "</option>";
             }
 
+            html = html + "</select><br><br>";
+
             // Close the statement because we are done with it
             statement.close();
         } catch (SQLException e) {
@@ -653,7 +655,7 @@ public class JDBCConnection {
             }
         }
         // Finally we return all of the movie titles
-        html = html + "</select>";
+        //html = html + "</select>";
         return html;
     }
 
@@ -690,6 +692,8 @@ public class JDBCConnection {
 
         return html;
     }
+
+
 
 
 

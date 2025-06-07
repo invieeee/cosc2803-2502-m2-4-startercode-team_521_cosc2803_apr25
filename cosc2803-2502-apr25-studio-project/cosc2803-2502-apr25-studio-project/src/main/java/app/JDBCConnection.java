@@ -706,66 +706,6 @@ public class JDBCConnection {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     public ArrayList<String> getAllStates() {
         // Create the ArrayList of FlagQuality objects to return
         // Create an array called flags

@@ -900,4 +900,58 @@ public class JDBCConnection {
     }
 
 
+
+    public ArrayList<String> getSummaryByState(String metric, String startStation, String endStation, String startDate, String endDate) {
+        ArrayList<String> newResults = new ArrayList<>();
+
+        // Create the ArrayList to return - of Strings for the movie titles
+        //String html = "";
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT l.state, SUM(w. " + metric + ") AS Total " + " FROM WeatherStation w JOIN Location l ON w.StationID = l.site WHERE w.StationID BETWEEN " + startStation + " AND " + endStation + " AND w.Date BETWEEN '" + startDate + "' AND '" + endDate + "' GROUP BY l.state";
+
+
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            System.out.println(results);
+
+            while (results.next()) {
+                String state = results.getString("State");
+                String total = results.getString("Total");
+                newResults.add("State: " + state + " | Total " + metric + ": " + total);
+
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+        // Finally we return all of the movie titles
+        return newResults;
+    }
+
+
 }

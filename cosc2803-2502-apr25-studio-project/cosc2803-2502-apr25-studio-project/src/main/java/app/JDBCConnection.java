@@ -821,4 +821,83 @@ public class JDBCConnection {
         // Finally we return all of the countries
         return metrics;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public ArrayList<String> getFilteredData(String metric, String startStation, String endStation, String startDate, String endDate) {
+        ArrayList<String> filteredData = new ArrayList<>();
+
+        // Create the ArrayList to return - of Strings for the movie titles
+        //String html = "";
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT StationID, Date, " + metric + " FROM WeatherStation " + " WHERE StationID BETWEEN " + startStation + " AND " + endStation + " AND Date BETWEEN " + startDate + " AND " + endDate;
+
+
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            System.out.println(results);
+
+            while (results.next()) {
+                String stationID = results.getString("StationID");
+                String date = results.getString("Date");
+                String value = results.getString(metric);
+
+                String row = "Station ID: " + stationID + " | Date: " + date + " | " + metric + ": " + value;
+                filteredData.add(row);
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+        // Finally we return all of the movie titles
+        return filteredData;
+    }
+
+
 }

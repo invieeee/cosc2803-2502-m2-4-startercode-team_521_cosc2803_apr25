@@ -105,7 +105,8 @@ public class PageST2B implements Handler {
        html = html + "<input type='date' id='endDate' name='endDate' min='1970-01-01' max='2020-12-09'required><br><br>";
        html = html + "</div>";
 
-       html = html + "<label><input type='checkbox' name='summarise' value='true'> Summarise by State</label><br><br>";
+       html = html + "<label><input type='checkbox' id='summarise' name='summarise' value='true'> Summarise by State</label><br><br>";
+
 
 
        html = html + "</div>";
@@ -131,11 +132,27 @@ public class PageST2B implements Handler {
         String endStation = context.queryParam("endStation");
         String startDate = context.queryParam("startDate");
         String endDate = context.queryParam("endDate");
-        String summarise = context.formParam("summarise");
+        String summarise = context.queryParam("summarise");
         boolean isSummary = summarise != null && summarise.equals("true");
 
         if (metric == null || startStation == null || endStation == null || startDate == null || endDate == null) {
             html = html + "<h2><i>Missing some filter values. Please check your form inputs.</i></h2>";
+        }
+
+        else if (isSummary) {
+            ArrayList<String> newResults = jdbc.getSummaryByState(metric, startStation, endStation, startDate, endDate);
+            html = html + "<h2>Summary by State</h2><table border='1'><tr><th>State</th><th>total_metric " + metric + "</th></tr>";
+
+            for (String row : newResults) {
+                String[] parts = row.split(" \\| ");
+                html = html + "<tr>";
+                for (String part : parts) {
+                    String[] labelValue = part.split(": ");
+                    html = html + "<td>" + labelValue[1] + "</td>";
+                }
+                html = html + "</tr>";
+            }
+            html = html + "</table>";
         }
 
         else {

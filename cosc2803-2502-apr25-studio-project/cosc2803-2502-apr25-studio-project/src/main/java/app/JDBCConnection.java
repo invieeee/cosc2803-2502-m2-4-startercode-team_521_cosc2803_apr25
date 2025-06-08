@@ -919,7 +919,7 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             // The Query
-            String query = "SELECT l.state, SUM(w. " + metric + ") AS Total " + " FROM WeatherStation w JOIN Location l ON w.StationID = l.site WHERE w.StationID BETWEEN " + startStation + " AND " + endStation + " AND w.Date BETWEEN '" + startDate + "' AND '" + endDate + "' GROUP BY l.state";
+            String query = "SELECT l.state, SUM(w." + metric + ") AS total_metric FROM WeatherStation w JOIN Location l ON w.StationID = l.site WHERE w.StationID BETWEEN " + startStation + " AND " + endStation + " AND w.Date BETWEEN '" + startDate + "' AND '" + endDate + "' GROUP BY l.state";
 
 
             // Get Result
@@ -928,7 +928,7 @@ public class JDBCConnection {
 
             while (results.next()) {
                 String state = results.getString("State");
-                String total = results.getString("Total");
+                String total = results.getString("total_metric");
                 newResults.add("State: " + state + " | Total " + metric + ": " + total);
 
             }

@@ -85,9 +85,9 @@ public class PageST2B implements Handler {
 
         html = html + "<div style='display: flex; justify-content: flex-start; gap: 5px; margin-left: 10px; margin-bottom: 20px;'>";
         
-        html = html + jdbc.getAllStationIDsHTML("start station");
+        html = html + jdbc.getAllStationIDsHTML("startStation");
 
-        html = html + jdbc.getAllStationIDsHTML("end station");
+        html = html + jdbc.getAllStationIDsHTML("endStation");
         html = html + "</div>";
 
        html = html + "<button>Add another range +</button>";
@@ -108,11 +108,7 @@ public class PageST2B implements Handler {
        html = html + "</div>";
 
 
-        //  html = html + "<br><br><label>Start Date:</label><br>";
-        //  html = html + jdbc.getAllDatesHTML("startDate");
-
-        // html = html + "<br><br><label>End Date:</label><br>";
-        // html = html + jdbc.getAllDatesHTML("endDate");
+        
 
          html = html + "<br><br><button type='submit'>GO!</button>";
 
@@ -123,18 +119,55 @@ public class PageST2B implements Handler {
         html = html + "</div>";
 
         //RIGHT SIDE
-        html = html + "<div style='width: 60%; padding: 20px;'>";
+        html = html + "<div style='width: 60%; padding: 20px; max-height: 80vh; overflow-y: auto;'>";
         html = html + "<h2>Data Display</h2>";
+
+        
+        String metric = context.queryParam("metric");
+        String startStation = context.queryParam("startStation");
+        String endStation = context.queryParam("endStation");
+        String startDate = context.queryParam("startDate");
+        String endDate = context.queryParam("endDate");
+
+        if (metric == null || startStation == null || endStation == null || startDate == null || endDate == null) {
+            html = html + "<h2><i>Missing some filter values. Please check your form inputs.</i></h2>";
+        }
+
+        else {
+            ArrayList<String> results = jdbc.getFilteredData(metric, startStation, endStation, startDate, endDate);
+
+            if (results.isEmpty()) {
+                html = html + "<h2><i>No Results Found</i></h2>";
+            }
+
+            else {
+                html = html + "<h2>Filtered Data</h2><table border='1'><tr><th>Station ID</th><th>Date</th><th>" + metric + "</th></tr>";
+                for (String row : results) {
+                    String[] parts = row.split(" \\| ");
+                    html = html + "<tr>";
+                    for (String part : parts) {
+                        String[] labelValue = part.split(": ");
+                        html = html + "<td>" + labelValue[1] + "</td>";
+
+                    }
+                    html = html + "</tr>";
+                }
+                html = html + "</table>";
+            }
+        }
 
 
 
         html = html + "</div>";
 
+        html = html + "<div style='font-size: 0.8em; color: #666; margin-top: 5px; text-align: center;'>Scroll to see more (on the table)</div>";
+
+
 
 
         
         
-        
+        //html = html + "</form";
             // STOP HERE
         html = html + "</div>";
         

@@ -863,7 +863,7 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             // The Query
-            String query = "SELECT StationID, Date, " + metric + " FROM WeatherStation " + " WHERE StationID BETWEEN " + startStation + " AND " + endStation + " AND Date BETWEEN " + startDate + " AND " + endDate;
+            String query = "SELECT StationID, Date, " + metric + " FROM WeatherStation " + " WHERE StationID BETWEEN " + startStation + " AND " + endStation + " AND Date BETWEEN '" + startDate + "' AND '" + endDate + "'";
 
 
             // Get Result

@@ -105,6 +105,9 @@ public class PageST2B implements Handler {
        html = html + "<input type='date' id='endDate' name='endDate' min='1970-01-01' max='2020-12-09'required><br><br>";
        html = html + "</div>";
 
+       html = html + "<label><input type='checkbox' name='summarise' value='true'> Summarise by State</label><br><br>";
+
+
        html = html + "</div>";
 
 
@@ -128,6 +131,8 @@ public class PageST2B implements Handler {
         String endStation = context.queryParam("endStation");
         String startDate = context.queryParam("startDate");
         String endDate = context.queryParam("endDate");
+        String summarise = context.formParam("summarise");
+        boolean isSummary = summarise != null && summarise.equals("true");
 
         if (metric == null || startStation == null || endStation == null || startDate == null || endDate == null) {
             html = html + "<h2><i>Missing some filter values. Please check your form inputs.</i></h2>";

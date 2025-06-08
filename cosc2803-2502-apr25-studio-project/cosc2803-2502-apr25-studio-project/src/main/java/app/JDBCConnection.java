@@ -345,7 +345,11 @@ public class JDBCConnection {
                 String goals = results.getString("Goals");
                 String skills = results.getString("SkillsandExperience");
 
-                html = html + "<div style='width: 32%; padding: 20px; border: 2px solid #ccc; border-radius: 10px; background-color: #f9f9f9;'>";
+                html = html + "<div style='width: 32%; padding: 20px; border: 2px solid #ccc; border-radius: 10px; background-color: #f9f9f9; position: relative;'>";
+                html = html + "<img src='" + imageURL + "' alt='" + personaName + "' style='position: absolute; top: 10px; right: 10px; width: 80px; height: 80px; object-fit: cover; border-radius: 50%; border: 2px solid #ccc;'>";
+
+
+
                 html = html + "<h3>" + personaName + "</h3>";
                 html = html + "<p><strong>Age:</strong> " + age + "</p>";
                 html = html + "<p><strong>Gender:</strong> " + gender + "</p>";

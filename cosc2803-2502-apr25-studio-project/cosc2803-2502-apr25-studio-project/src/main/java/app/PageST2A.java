@@ -111,32 +111,43 @@ public class PageST2A implements Handler {
         html = html + "      <label for='metric_drop'>Select the metric (Dropdown)</label>";
         html = html + "      <select id='metric_drop' name='metric_drop'>";
 
-        ArrayList<String> metrics = jdbc.getAllMetrics();
+        //ArrayList<String> metrics = jdbc.getAllMetrics();
+        html = html + jdbc.getMetrics();
 
-        for (String metric: metrics) {
+        /*for (String metric: metrics) {
             html = html + "<option>" + metric + "</option>";
-        }
+        }*/
 
         html = html + "      </select>";
         html = html + "   </div>";
 
         html = html + "   <div class='form-group'>";
-        html = html + "      <label for='column_drop'>Select which column to sort by (Dropdown)</label>";
-        html = html + "      <select id='column_drop' name='column_drop'>";
+        html = html + "      <label for='column1_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <select id='column1_drop' name='column1_drop'>";
 
-        for (String metric: metrics) {
+        /*for (String metric: metrics) {
             html = html + "<option>" + metric + "</option>";
-        }
+        }*/
+        html = html + jdbc.T1Columns();
 
         html = html + "      </select>";
         html = html + "   </div>";
 
         html = html + "   <div class='form-group'>";
-        html = html + "      <label for='column_drop'>Select which column to sort by (Dropdown)</label>";
-        html = html + "      <select id='column_drop' name='column_drop'>";
+        html = html + "      <label for='column1_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <select id='column1_drop' name='column1_drop'>";
 
-        html = html + "<option>ascending</option>";
-        html = html + "<option>descending</option>";
+        html = html + jdbc.T2Columns();
+
+        html = html + "      </select>";
+        html = html + "   </div>";
+
+        html = html + "   <div class='form-group'>";
+        html = html + "      <label for='sort_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <select id='sort_drop' name='sort_drop'>";
+
+        html = html + "<option value='asc'>Ascending</option>";
+        html = html + "<option value='desc'>Descending</option>";
 
         html = html + "      </select>";
         html = html + "   </div>";
@@ -158,10 +169,10 @@ public class PageST2A implements Handler {
             // If NOT NULL, then lookup the movie by type!
             html = html + "<h3>Table 1</h3>";
             html = html + "<table>";
-            html = html + "<th>site</th>";
-            html = html + "<th>name</th>";
-            html = html + "<th>region</th>";
-            html = html + "<th>latitude</th>";
+            html = html + "<th>Site</th>";
+            html = html + "<th>Name</th>";
+            html = html + "<th>Region</th>";
+            html = html + "<th>Latitude</th>";
             html = html + getWS1HTML(state_drop, latStart_textbox, latEnd_textbox);
             html = html + "</table>";
         }

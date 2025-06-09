@@ -770,7 +770,8 @@ public class JDBCConnection {
         return states;
     }
 
-    public ArrayList<String> getAllMetrics() {
+    //Issue - not sure if the values should show jargon and the 3hr values
+    /*public ArrayList<String> getAllMetrics() {
         // Create the ArrayList of FlagQuality objects to return
         // Create an array called flags
         ArrayList<String> metrics = new ArrayList<String>();
@@ -788,7 +789,15 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             // The SQL Query to be executed 
-            String query = "SELECT dataset FROM Descriptions;";
+            String query = """
+                            SELECT dataset FROM Descriptions
+                            WHERE dataset IN
+                            ('Precipitation', 'Evaporation', 'MaxTemp', 'MinTemp',
+                            'Humid00', 'Humid06', 'Humid09', 'Humid12', 'Humid15',
+                            'Humid18', 'Humid21', 'Sunshine', 'Okta00', 'Okta03',
+                            'Okta06', 'Okta09', 'Okta12', 'Okta15', 'Okta18', 'Okta12',
+                            'Okta15', 'Okta18', 'Okta21');
+                            """;
             
             // Put the SQL results into a result set
             ResultSet results = statement.executeQuery(query);
@@ -824,7 +833,56 @@ public class JDBCConnection {
 
         // Finally we return all of the countries
         return metrics;
+    }*/
+
+    //html version of metrics
+    public String getMetrics() {
+        // Create the ArrayList of FlagQuality objects to return
+        // Create an array called flags
+        String html ="";
+
+        // Setup the variable for the JDBC connection
+        html = html + "<option>Precipitation</option>";
+        html = html + "<option>Evaporation</option>";
+        html = html + "<option>MaxTemp</option>";
+        html = html + "<option>MinTemp</option>";
+        html = html + "<option>Humidity</option>";
+        html = html + "<option>Sunshine</option>";
+        html = html + "<option>Cloud Amount</option>";
+
+        // Finally we return all of the countries
+        return html;
     }
+
+    public String T1Columns() {
+        // Create the ArrayList of FlagQuality objects to return
+        // Create an array called flags
+        String html ="";
+
+        // Setup the variable for the JDBC connection
+        html = html + "<option value = 'site'>Site</option>";
+        html = html + "<option value = 'name'>Name</option>";
+        html = html + "<option value = 'region'>Region</option>";
+        html = html + "<option value = 'lat'>latitude</option>";
+
+        // Finally we return all of the countries
+        return html;
+    }
+
+    public String T2Columns() {
+        // Create the ArrayList of FlagQuality objects to return
+        // Create an array called flags
+        String html ="";
+
+        // Setup the variable for the JDBC connection
+        html = html + "<option>Region</option>";
+        html = html + "<option>No. Of Weather Stations</option>";
+        html = html + "<option>Metric</option>";
+
+        // Finally we return all of the countries
+        return html;
+    }
+    
 
 
 

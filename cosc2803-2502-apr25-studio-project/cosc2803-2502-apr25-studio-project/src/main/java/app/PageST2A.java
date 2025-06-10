@@ -122,8 +122,8 @@ public class PageST2A implements Handler {
         html = html + "   </div>";
 
         html = html + "   <div class='form-group'>";
-        html = html + "      <label for='column1_drop'>Select which column to sort by (Dropdown)</label>";
-        html = html + "      <select id='column1_drop' name='column1_drop'>";
+        html = html + "      <label for='T1_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <select id='T1_drop' name='T1_drop'>";
 
         /*for (String metric: metrics) {
             html = html + "<option>" + metric + "</option>";
@@ -134,8 +134,8 @@ public class PageST2A implements Handler {
         html = html + "   </div>";
 
         html = html + "   <div class='form-group'>";
-        html = html + "      <label for='column1_drop'>Select which column to sort by (Dropdown)</label>";
-        html = html + "      <select id='column1_drop' name='column1_drop'>";
+        html = html + "      <label for='T2_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <select id='T2_drop' name='T2_drop'>";
 
         html = html + jdbc.T2Columns();
 
@@ -160,11 +160,15 @@ public class PageST2A implements Handler {
         String state_drop = context.formParam("state_drop");
         String latStart_textbox = context.formParam("latStart_textbox");
         String latEnd_textbox = context.formParam("latEnd_textbox");
+        String metric_drop = context.formParam("metric_drop");
+        String T1_drop = context.formParam("T1_drop");
+        String T2_drop = context.formParam("T2_drop");
+        String sort_drop = context.formParam("sort_drop");
         // String state_drop = context.queryParam("state_drop");
         if (state_drop == null || latStart_textbox == null || latStart_textbox == "" || latEnd_textbox == null || latEnd_textbox 
         == "") {
             // If NULL, nothing to show, therefore we make some "no results" HTML
-            html = html + "<h2><i>No Results to shown</i></h2>";
+            html = html + "<h2><i>No Results to shown for table 1</i></h2>";
         } else {
             // If NOT NULL, then lookup the movie by type!
             html = html + "<h3>Table 1</h3>";
@@ -174,6 +178,21 @@ public class PageST2A implements Handler {
             html = html + "<th>Region</th>";
             html = html + "<th>Latitude</th>";
             html = html + getWS1HTML(state_drop, latStart_textbox, latEnd_textbox);
+            html = html + "</table>";
+        }
+
+        if (state_drop == null || latStart_textbox == null || latStart_textbox == "" || latEnd_textbox == null || latEnd_textbox 
+        == "" || metric_drop == null) {
+            // If NULL, nothing to show, therefore we make some "no results" HTML
+            html = html + "<h2><i>No Results to shown for table 2</i></h2>";
+        } else {
+            // If NOT NULL, then lookup the movie by type!
+            html = html + "<h3>Table 2</h3>";
+            html = html + "<table>";
+            html = html + "<th>Region</th>";
+            html = html + "<th>No. Of Weather Stations</th>";
+            html = html + "<th>" + metric_drop + "</th>";
+            html = html + getWS2HTML(state_drop, latStart_textbox, latEnd_textbox, metric_drop);
             html = html + "</table>";
         }
 

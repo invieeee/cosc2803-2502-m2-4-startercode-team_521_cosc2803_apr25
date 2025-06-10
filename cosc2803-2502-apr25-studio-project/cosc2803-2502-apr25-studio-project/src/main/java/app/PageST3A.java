@@ -69,8 +69,64 @@ public class PageST3A implements Handler {
 
         // Add HTML for the page content
         html = html + """
-            <p>Subtask 3.A page content</p>
+            <p>Use the box below to filter and sort for data: </p>
             """;
+        
+        //html for form
+        html = html + "<form action='/page2A.html' method='post'>";
+
+        //JDBC Connection
+        JDBCConnection jdbc = new JDBCConnection();
+        
+        html = html + "   <div class='form-group'>";
+        html = html + "      <label for='metric_drop'>Select the metric (Dropdown) </label>";
+        html = html + "      <select id='metric_drop' name='metric_drop'>";
+
+        html = html + jdbc.getMetrics();
+
+        html = html + "      </select>";
+        html = html + "   </div>";
+
+        html = html + "   <div class='form-group'>";
+        html = html + "      <label for='station_drop'>Select the station (Dropdown) </label>";
+        html = html + "      <select id='station_drop' name='station_drop'>";
+
+        ArrayList<String> stationID = jdbc.getStationId();
+
+        for (String station: stationID) {
+            html = html + "<option>" + station + "</option>";
+        }
+
+        html = html + "      </select>";
+        html = html + "   </div>";
+
+        html = html + "<div class='form-group'>";
+        html = html + "<label for='start1_drop'>Select the first start date (Dropdown) </label>";
+        html = html + "<input type='date' id='start1_drop' min='1970-01-01' max='2020-12-09' required>";
+        html = html + "</label>";
+        html = html + "</div>";
+
+        html = html + "<div class='form-group'>";
+        html = html + "<label for='end1_drop'>Select the first end date (Dropdown) </label>";
+        html = html + "<input type='date' id='end1_drop' min='1970-01-01' max='2020-12-09' required>";
+        html = html + "</label>";
+        html = html + "</div>";
+
+        html = html + "<div class='form-group'>";
+        html = html + "<label for='start2_drop'>Select the second start date (Dropdown) </label>";
+        html = html + "<input type='date' id='start1_drop' min='1970-01-01' max='2020-12-09' required>";
+        html = html + "</label>";
+        html = html + "</div>";
+
+        html = html + "<div class='form-group'>";
+        html = html + "<label for='end1_drop'>Select the second end date (Dropdown) </label>";
+        html = html + "<input type='date' id='end2_drop' min='1970-01-01' max='2020-12-09' required>";
+        html = html + "</label>";
+        html = html + "</div>";
+
+        html = html + "   <button type='submit'>Submit</button>";
+
+        html = html + "</form>";
 
         // Close Content div
         html = html + "</div>";

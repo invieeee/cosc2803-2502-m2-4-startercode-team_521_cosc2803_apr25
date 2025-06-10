@@ -882,6 +882,64 @@ public class JDBCConnection {
         // Finally we return all of the countries
         return html;
     }
+
+    public ArrayList<String> getStationId(){
+        ArrayList<String> stationID = new ArrayList<String>();
+        
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            // put in a timeout incase the db is not running
+            statement.setQueryTimeout(30);
+
+            // The SQL Query to be executed 
+            String query = """
+                            SELECT DISTINCT l.site
+                            FROM location l
+                            INNER JOIN weatherstation ws
+                            ON l.site = ws.stationid;
+                            """;
+            
+            // Put the SQL results into a result set
+            ResultSet results = statement.executeQuery(query);
+
+            // Process all of the results
+            while (results.next()) {
+                // Lookup the columns we need
+                String site = results.getString("site");
+
+                // Create an FLAG Object
+                String stationIDObj = new String(site);
+
+                // Add the FLAG object to the flags array
+                stationID.add(stationIDObj);
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the countries
+        return stationID;
+    }
     
 
 

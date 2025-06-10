@@ -1,12 +1,11 @@
 package app;
 
-import java.util.ArrayList;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 
 /**
  * Class for Managing the JDBC Connection to a SQLLite Database.
@@ -36,6 +35,8 @@ public class JDBCConnection {
     /**
      * Get all of the Flag Descriptions
      */
+
+     //--------------------------------------Functions written for PageEquip.java-----------------------------------------------------//
     public ArrayList<FLAG> getFlags() {
         // Create the ArrayList of FlagQuality objects to return
         // Create an array called flags
@@ -310,7 +311,8 @@ public class JDBCConnection {
         // Finally we return all of the countries
         return data;
     }
-    // TODO: Add your required methods here
+
+    //--------------------------------------- PageEquip.java functions End -----------------------------------------------------------//
 
     public String getPersonaHTML(String name, String imageURL) {
 
@@ -1072,6 +1074,237 @@ public class JDBCConnection {
         // Finally we return all of the movie titles
         return newResults;
     }
+
+
+
+
+    //-------------------------------------Functions for PageST2C.java---------------------------------------------------------------//
+    
+    public String formatHumidity(String flag) { 
+        String temp = "(CASE WHEN humid00Quality = '" +  flag + "' THEN humid00 ELSE NULL END +";
+        temp += "CASE WHEN humid03Quality = '" + flag + "' THEN humid03 ELSE NULL END +";
+        temp += "CASE WHEN humid06Quality = '" + flag + "' THEN humid06 ELSE NULL END +";
+        temp += "CASE WHEN humid09Quality = '" + flag + "' THEN humid09 ELSE NULL END +";
+        temp += "CASE WHEN humid12Quality = '" + flag + "' THEN humid12 ELSE NULL END +";
+        temp += "CASE WHEN humid15Quality = '" + flag + "' THEN humid15 ELSE NULL END +";
+        temp += "CASE WHEN humid18Quality = '" + flag + "' THEN humid18 ELSE NULL END +";
+        temp += "CASE WHEN humid21Quality = '" + flag + "' THEN humid21 ELSE NULL END";
+        temp += ") / ( "; 
+
+        temp += "CASE WHEN humid00Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN humid03Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN humid06Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN humid09Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN humid12Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN humid15Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN humid18Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN humid21Quality = '" + flag + "' THEN 1 ELSE 0 END";
+        temp += ") AS Humidity";
+   
+        return temp;
+    }
+
+     public String formatCloudAmount(String flag) { 
+        String temp = "(CASE WHEN OKTA00Quality = '" +  flag + "' THEN OKTA00 ELSE NULL END +";
+        temp += "CASE WHEN OKTA03Quality = '" + flag + "' THEN OKTA03 ELSE NULL END +";
+        temp += "CASE WHEN OKTA06Quality = '" + flag + "' THEN OKTA06 ELSE NULL END +";
+        temp += "CASE WHEN OKTA09Quality = '" + flag + "' THEN OKTA09 ELSE NULL END +";
+        temp += "CASE WHEN OKTA12Quality = '" + flag + "' THEN OKTA12 ELSE NULL END +";
+        temp += "CASE WHEN OKTA15Quality = '" + flag + "' THEN OKTA15 ELSE NULL END +";
+        temp += "CASE WHEN OKTA18Quality = '" + flag + "' THEN OKTA18 ELSE NULL END +";
+        temp += "CASE WHEN OKTA21Quality = '" + flag + "' THEN OKTA21 ELSE NULL END";
+        temp += ") / ( "; 
+
+        temp += "CASE WHEN OKTA00Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN OKTA03Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN OKTA06Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN OKTA09Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN OKTA12Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN OKTA15Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN OKTA18Quality = '" + flag + "' THEN 1 ELSE 0 END +";
+        temp += "CASE WHEN OKTA21Quality = '" + flag + "' THEN 1 ELSE 0 END";
+        temp += ") AS cloudamount";
+   
+        return temp;
+    }
+
+    public ArrayList<ArrayList<String>> getClimateDataQualityByFlag(String qualityFlag, String columnWanted, String startDate, String endDate) {
+        ArrayList<ArrayList<String>> data = new ArrayList<>();  
+        String extraQuery = ""; 
+        boolean isExtra = false;   
+        
+        if (columnWanted.equals("Max Temp")) { 
+            columnWanted = "MaxTemp";
+        }
+
+        if(columnWanted.equals("Min Temp")) { 
+            columnWanted = "MinTemp";
+        }
+
+        if(columnWanted.equals("humidity")) { 
+            extraQuery = formatHumidity(qualityFlag);
+            isExtra = true;
+        }
+
+        if(columnWanted.equals("cloudamount")) { 
+            extraQuery = formatCloudAmount(qualityFlag);
+            isExtra = true; 
+        }
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            // put in a timeout incase the db is not running
+            statement.setQueryTimeout(30);
+
+            // The SQL Query to be executed 
+            
+            String query = "";
+            if(isExtra) { 
+                query = "SELECT stationID, date, " + extraQuery;
+                query = query + " FROM WEATHERSTATION ";
+                query = query +  "WHERE " + columnWanted + " is not null AND Date >= '" + startDate + "'AND Date <= '" + endDate + "'";
+                System.out.println(query);
+            }
+            else { 
+                query = "SELECT stationID, date, " + columnWanted; 
+                query = query + " FROM WEATHERSTATION ";
+                query = query +  "WHERE " + columnWanted + "Quality = '" + qualityFlag;
+                query = query +  "' AND " + columnWanted + " is not null AND Date >= '" + startDate + "'AND Date <= '" + endDate + "'";
+                System.out.println(query);
+            }
+            
+            // Put the SQL results into a result set
+            ResultSet results = statement.executeQuery(query);
+
+            // Process all of the results
+            while (results.next()) {
+                // Lookup the columns we need
+                String  weatherStation = results.getString("StationID");
+                String date  = results.getString("Date");
+                int value = results.getInt(columnWanted);
+
+                String stringedValue = Integer.toString(value); 
+
+                ArrayList<String> currRow = new ArrayList<String>(); 
+                currRow.add(weatherStation);
+                currRow.add(date); 
+                currRow.add(stringedValue); 
+
+                data.add(currRow);
+            }
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the countries
+        return data;
+    }
+
+    public ArrayList<ArrayList<String>> getClimateDataByFLagSummary(String qualityFlag, String columnWanted, String startDate, String endDate) { 
+        ArrayList<ArrayList<String>> data = new ArrayList<>();
+        Connection connection = null;
+        String extraQuery = ""; 
+        boolean isExtra = false;  
+
+        if (columnWanted.equals("Max Temp")) { 
+            columnWanted = "MaxTemp";
+        }
+
+        if(columnWanted.equals("Min Temp")) { 
+            columnWanted = "MinTemp";
+        }
+
+        if(columnWanted.equals("humidity")) { 
+            extraQuery = formatHumidity(qualityFlag);
+            isExtra = true;
+        }
+
+        if(columnWanted.equals("cloudamount")) { 
+            extraQuery = formatCloudAmount(qualityFlag);
+            isExtra = true; 
+        }
+        try {
+            connection = DriverManager.getConnection(DATABASE);
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "";
+            if(isExtra) { 
+                query = "SELECT l.state, count(*) as 'Station Count', " + extraQuery;
+                query = query + " FROM weatherStation as ws JOIN location as l on ws.StationID = l.site ";
+                query = query +  "WHERE " + columnWanted + " is not null AND Date >= '" + startDate + "'AND Date <= '" + endDate + "'";
+                query = query + "group by l.state";
+                System.out.println(query);
+            }
+            else { 
+                query = "SELECT l.state, count(*) as 'Station Count'"; 
+                query = query + " FROM weatherStation as ws JOIN location as l on ws.StationID = l.site ";
+                query = query +  "WHERE " + columnWanted + "Quality = '" + qualityFlag;
+                query = query +  "' AND " + columnWanted + " is not null AND Date >= '" + startDate + "'AND Date <= '" + endDate + "'";
+                query = query + "group by l.state";
+                System.out.println(query);
+            }
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            while (results.next()) {
+                // Lookup the columns we need
+                String  state = results.getString("state");
+                int count  = results.getInt("Station Count");
+                String countString = Integer.toString(count);
+
+                ArrayList<String> currRow = new ArrayList<>();
+
+                currRow.add(state);
+                currRow.add(countString); 
+
+                data.add(currRow);
+            }
+            
+            
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the flags
+        return data;
+    }
+    
+    //-------------------------------------End of PageST2C.java functions -----------------------------------------------------------//
 
 
 }

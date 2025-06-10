@@ -1,15 +1,10 @@
 package app;
 
+import java.sql.RowId;
 import java.util.ArrayList;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
-
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
 
 /**
  * Example Index HTML class using Javalin
@@ -24,10 +19,10 @@ public class PageST2C implements Handler {
 
     // URL of this page relative to http://localhost:7001/
     public static final String URL = "/page2C.html";
-
     @Override
     public void handle(Context context) throws Exception {
         // Create a simple HTML webpage in a String
+        JDBCConnection jdbc = new JDBCConnection(); 
         String html = "<html>";
 
         // Add some Head information
@@ -67,10 +62,127 @@ public class PageST2C implements Handler {
         // Add Div for page Content
         html = html + "<div class='content'>";
 
-        // Add HTML for the page content
-        html = html + """
-            <p>Subtask 2.C page content</p>
-            """;
+        html = html + "<div style='display: flex; height: 100vh;'>";
+        html = html + "<div style= 'width: 40%; background-color: #e0f7fa; padding: 20px; position: relative;'>";
+        html = html + "<h2>Filter & Sort</h2>";
+
+
+        html = html + "<form action='/page2C.html' method='get'>";
+        html = html + "<button type='reset' style='position: absolute; top: 10px; right: 10px; '>Reset</button>";
+    
+        ArrayList<FLAG> flags =  jdbc.getFlags();
+
+        for (FLAG curr : flags) { 
+            String currFlag = curr.getFlag(); 
+            
+            html = html + "<input type='radio' id='" + currFlag + "' name='flag' value='" + currFlag + "'>";
+            html = html + "<label for='" + currFlag + "'>" + currFlag + "</label><br>";
+        }
+
+
+        html = html + "<div style='display: flex; justify-content: flex-start; gap: 5px; margin-left: 10px; margin-bottom: 20px;'>";
+
+        html = html + jdbc.getClimateMetricsHTML();
+
+
+        html = html + "</div>";
+        
+       html = html + "<div style='display: flex; gap: 60px; margin-top: 50px; text-align: left;'>";
+       //html = html + "<div style='margin: 15px 0;'><strong>Select start date and end date:</strong></div>";
+       html = html + "<div>";
+       html = html + "<label for='startDate'><strong>Select start date:</strong></label><br>";
+       html = html + "<input type='date' id='startDate' name='startDate' min='1970-01-01' max='2020-12-09' required><br><br>";
+       html = html + "</div>";
+
+       html = html + "<div>";
+       html = html + "<label for='endDate'><strong>Select end date:</strong></label><br>";
+       html = html + "<input type='date' id='endDate' name='endDate' min='1970-01-01' max='2020-12-09'required><br><br>";
+
+       html = html + "<label><input type='checkbox' id='summarise' name='summarise' value='true'> Summarise by State</label><br><br>";
+       html = html + "<label for='endDate'><strong>Select end date:</strong></label><br>";
+       html = html + "</div>";      
+
+       html = html + "</div>";
+        html = html + "<br><br><button type='submit'>GO!</button>";
+
+        html = html + "</div>";
+        html = html + "</form";
+
+        html = html + "</div>";
+
+        html = html + "<div style='width: 60%; padding: 20px; max-height: 80vh; overflow-y: auto;'>";
+
+        String flag = context.queryParam("flag");
+        String metric = context.queryParam("metric");
+        String startDate = context.queryParam("startDate");
+        String endDate = context.queryParam("endDate");
+        String summarise = context.queryParam("summarise");
+        boolean summariseBool = Boolean.valueOf(summarise); 
+
+        if (flag == null && metric == null && startDate == null && endDate == null) { 
+            html = html + "<h2><i>Select inputs to begin</i></h2>";
+        }
+        else if (flag == null || metric == null || startDate == null || endDate == null) {
+            if(flag == null) { 
+                html = html + "<h2><i>Invalid or Null Flag selection</i></h2>";
+            }
+            else if(metric == null) { 
+                html = html + "<h2><i>Invalid or Null climate metric selection</i></h2>";
+            }
+            else if (startDate == null) { 
+                html = html + "<h2><i>Invalid or Null start date</i></h2>";
+            }
+            else if (endDate == null) { 
+                html = html + "<h2><i>Invalid or null end date</i></h2>";
+            }
+        }
+
+        else if (summariseBool) {
+            ArrayList<ArrayList<String>> results = jdbc.getClimateDataByFLagSummary(flag, metric, startDate, endDate);
+            
+            if (results.isEmpty()) {
+                html = html + "<h2><i>No Results Found</i></h2>";
+            }
+
+            else {
+                html = html + "<h2>Results</h2><table border='1'><tr><th>State</th><th>No. of Weather Stations</th></tr>";
+                for (ArrayList<String> row : results) {
+                    
+                    html = html + "<tr>";
+                    for (String val : row) {
+                        html = html + "<td>" + val + "</td>";
+                    }
+                    html = html + "</tr>";
+                }
+                html = html + "</table>";
+            }
+        }
+
+        else {
+            ArrayList<ArrayList<String>> results = jdbc.getClimateDataQualityByFlag(flag, metric, startDate, endDate);
+
+            if (results.isEmpty()) {
+                html = html + "<h2><i>No Results Found</i></h2>";
+            }
+
+            else {
+                html = html + "<h2>Results</h2><table border='1'><tr><th>Station ID</th><th>Date</th><th>" + metric + "</th></tr>";
+                for (ArrayList<String> row : results) {
+                    
+                    html = html + "<tr>";
+                    for (String val : row) {
+                        html = html + "<td>" + val + "</td>";
+                    }
+                    html = html + "</tr>";
+                }
+                html = html + "</table>";
+            }
+        }
+
+
+
+        html = html + "</div>";
+        
 
         // Close Content div
         html = html + "</div>";

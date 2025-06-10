@@ -308,12 +308,12 @@ public class PageST2A implements Handler {
             if (metric.equals("Humidity")){
             query = "SELECT l.region, COUNT(DISTINCT l.site) AS numWS, (AVG(Humid00 + Humid03 + Humid06 + Humid09 + Humid12 + Humid15 + Humid18 + Humid21)) AS AVGmetric FROM location l JOIN weatherstation ws ON l.site = ws.stationid WHERE l.state = '"
                     + state + "' and (l.lat BETWEEN "
-                    + latStart + " AND " + latEnd + ") GROUP BY l.region;";
+                    + latStart + " AND " + latEnd + ") GROUP BY l.region ORDER BY " + T2 + " " + sort2 + ';';
             }
             else if (metric.equals("Cloud Amount")){
             query = "SELECT l.region, COUNT(DISTINCT l.site) AS numWS, (AVG(OKTA00 + OKTA03 + OKTA06 + OKTA09 + OKTA12 + OKTA15 + OKTA18 + OKTA21)) AS AVGmetric FROM location l JOIN weatherstation ws ON l.site = ws.stationid WHERE l.state = '"
                     + state + "' and (l.lat BETWEEN "
-                    + latStart + " AND " + latEnd + ") GROUP BY l.region;";
+                    + latStart + " AND " + latEnd + ") GROUP BY l.region ORDER BY " + T2 + " " + sort2 + ';';
             }
             else{
             query = "SELECT l.region, COUNT(DISTINCT l.site) AS numWS, AVG(ws."

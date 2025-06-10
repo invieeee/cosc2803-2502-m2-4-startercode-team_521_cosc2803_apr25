@@ -203,7 +203,7 @@ public class PageST2A implements Handler {
             html = html + "<th>Region</th>";
             html = html + "<th>No. Of Weather Stations</th>";
             html = html + "<th>" + metric_drop + "</th>";
-            html = html + getWS2HTML(state_drop, latStart_textbox, latEnd_textbox, metric_drop);
+            html = html + getWS2HTML(state_drop, latStart_textbox, latEnd_textbox, metric_drop, T2_drop, sort2_drop);
             html = html + "</table>";
         }
 
@@ -245,7 +245,7 @@ public class PageST2A implements Handler {
 
             // The Query
             String query = "SELECT site, name, region, lat FROM location WHERE trim(state) = '"
-                            + state + "' AND (lat BETWEEN +" + latStart + " AND " + latEnd +") GROUP BY site;";
+                            + state + "' AND (lat BETWEEN +" + latStart + " AND " + latEnd +") GROUP BY site ORDER BY " + T1 + " " + sort1 + ';';
 
             // Get Result
             ResultSet results = statement.executeQuery(query);
@@ -287,7 +287,7 @@ public class PageST2A implements Handler {
         return html;
     }
 
-    public String getWS2HTML(String state, String latStart, String latEnd, String metric) {
+    public String getWS2HTML(String state, String latStart, String latEnd, String metric, String T2, String sort2) {
 
         // Create the ArrayList to return - of Strings for the movie titles
         String html = "";
@@ -304,9 +304,22 @@ public class PageST2A implements Handler {
             statement.setQueryTimeout(30);
 
             // The Query
-            String query = "SELECT l.region, COUNT(DISTINCT l.site) AS numWS, AVG(ws."
-                            + metric + ") AS AVGmetric FROM location l JOIN weatherstation ws ON l.site = ws.stationid WHERE trim(state) = '"
-                            + state + "' AND (l.lat BETWEEN" + latStart + " AND " + latEnd +") GROUP BY l.region;";
+            String query ="";
+            if (metric.equals("Humidity")){
+            query = "SELECT l.region, COUNT(DISTINCT l.site) AS numWS, (AVG(Humid00 + Humid03 + Humid06 + Humid09 + Humid12 + Humid15 + Humid18 + Humid21)) AS AVGmetric FROM location l JOIN weatherstation ws ON l.site = ws.stationid WHERE l.state = '"
+                    + state + "' and (l.lat BETWEEN "
+                    + latStart + " AND " + latEnd + ") GROUP BY l.region;";
+            }
+            else if (metric.equals("Cloud Amount")){
+            query = "SELECT l.region, COUNT(DISTINCT l.site) AS numWS, (AVG(OKTA00 + OKTA03 + OKTA06 + OKTA09 + OKTA12 + OKTA15 + OKTA18 + OKTA21)) AS AVGmetric FROM location l JOIN weatherstation ws ON l.site = ws.stationid WHERE l.state = '"
+                    + state + "' and (l.lat BETWEEN "
+                    + latStart + " AND " + latEnd + ") GROUP BY l.region;";
+            }
+            else{
+            query = "SELECT l.region, COUNT(DISTINCT l.site) AS numWS, AVG(ws."
+                    + metric + ") AS AVGmetric FROM location l JOIN weatherstation ws ON l.site = ws.stationid WHERE trim(state) = '"
+                    + state + "' AND (l.lat BETWEEN" + latStart + " AND " + latEnd +") GROUP BY l.region ORDER BY " + T2 + " " + sort2 + ';';
+            }
 
             // Get Result
             ResultSet results = statement.executeQuery(query);

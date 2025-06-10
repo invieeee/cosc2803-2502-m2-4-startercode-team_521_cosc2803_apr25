@@ -143,8 +143,18 @@ public class PageST2A implements Handler {
         html = html + "   </div>";
 
         html = html + "   <div class='form-group'>";
-        html = html + "      <label for='sort_drop'>Select which column to sort by (Dropdown)</label>";
-        html = html + "      <select id='sort_drop' name='sort_drop'>";
+        html = html + "      <label for='sort1_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <select id='sort1_drop' name='sort1_drop'>";
+
+        html = html + "<option value='asc'>Ascending</option>";
+        html = html + "<option value='desc'>Descending</option>";
+
+        html = html + "      </select>";
+        html = html + "   </div>";
+
+        html = html + "   <div class='form-group'>";
+        html = html + "      <label for='sort2_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <select id='sort2_drop' name='sort2_drop'>";
 
         html = html + "<option value='asc'>Ascending</option>";
         html = html + "<option value='desc'>Descending</option>";
@@ -163,7 +173,8 @@ public class PageST2A implements Handler {
         String metric_drop = context.formParam("metric_drop");
         String T1_drop = context.formParam("T1_drop");
         String T2_drop = context.formParam("T2_drop");
-        String sort_drop = context.formParam("sort_drop");
+        String sort1_drop = context.formParam("sort1_drop");
+        String sort2_drop = context.formParam("sort2_drop");
         // String state_drop = context.queryParam("state_drop");
         if (state_drop == null || latStart_textbox == null || latStart_textbox == "" || latEnd_textbox == null || latEnd_textbox 
         == "") {
@@ -177,7 +188,7 @@ public class PageST2A implements Handler {
             html = html + "<th>Name</th>";
             html = html + "<th>Region</th>";
             html = html + "<th>Latitude</th>";
-            html = html + getWS1HTML(state_drop, latStart_textbox, latEnd_textbox);
+            html = html + getWS1HTML(state_drop, latStart_textbox, latEnd_textbox, T1_drop, sort1_drop);
             html = html + "</table>";
         }
 
@@ -216,7 +227,7 @@ public class PageST2A implements Handler {
     }
 
      
-    public String getWS1HTML(String state, String latStart, String latEnd) {
+    public String getWS1HTML(String state, String latStart, String latEnd, String T1, String sort1) {
 
         // Create the ArrayList to return - of Strings for the movie titles
         String html = "";
@@ -234,7 +245,7 @@ public class PageST2A implements Handler {
 
             // The Query
             String query = "SELECT site, name, region, lat FROM location WHERE trim(state) = '"
-                            + state + "' AND (lat BETWEEN +" + latStart + " AND " + latEnd +") GROUP BY site";
+                            + state + "' AND (lat BETWEEN +" + latStart + " AND " + latEnd +") GROUP BY site;";
 
             // Get Result
             ResultSet results = statement.executeQuery(query);
@@ -251,6 +262,65 @@ public class PageST2A implements Handler {
                 html = html + "<td>" + name + "</td>";
                 html = html + "<td>" + region + "</td>";
                 html = html + "<td>" + lat + "</td>";
+                html = html + "</tr>";
+            
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the movie titles
+        return html;
+    }
+
+    public String getWS2HTML(String state, String latStart, String latEnd, String metric) {
+
+        // Create the ArrayList to return - of Strings for the movie titles
+        String html = "";
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(JDBCConnection.DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT l.region, COUNT(DISTINCT l.site) AS numWS, AVG(ws."
+                            + metric + ") AS AVGmetric FROM location l JOIN weatherstation ws ON l.site = ws.stationid WHERE trim(state) = '"
+                            + state + "' AND (l.lat BETWEEN" + latStart + " AND " + latEnd +") GROUP BY l.region;";
+
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            System.out.println(results);
+
+            while (results.next()) {
+                String region = results.getString("region");
+                String numWS = results.getString("numWS");
+                String AVGmetric = results.getString("AVGmetric");
+
+                html = html + "<tr>";
+                html = html + "<td>" + region + "</td>";
+                html = html + "<td>" + numWS + "</td>";
+                html = html + "<td>" + AVGmetric + "</td>";
                 html = html + "</tr>";
             
             }

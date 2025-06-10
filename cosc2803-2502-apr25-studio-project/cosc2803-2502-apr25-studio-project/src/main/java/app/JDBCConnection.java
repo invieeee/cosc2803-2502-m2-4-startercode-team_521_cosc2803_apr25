@@ -875,9 +875,9 @@ public class JDBCConnection {
         String html ="";
 
         // Setup the variable for the JDBC connection
-        html = html + "<option>Region</option>";
-        html = html + "<option>No. Of Weather Stations</option>";
-        html = html + "<option>Metric</option>";
+        html = html + "<option value='region'>Region</option>";
+        html = html + "<option value='numWS'>No. Of Weather Stations</option>";
+        html = html + "<option value='AVGMetric'>Metric</option>";
 
         // Finally we return all of the countries
         return html;

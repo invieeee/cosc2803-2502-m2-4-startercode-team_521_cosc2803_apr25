@@ -1078,7 +1078,7 @@ public class JDBCConnection {
 
 
 
-    //-------------------------------------Functions for PageST2C.java---------------------------------------------------------------//
+    //------------------------------------- Functions for PageST2C.java ---------------------------------------------------------------//
     
     public String formatHumidity(String flag) { 
         String temp = "(CASE WHEN humid00Quality = '" +  flag + "' THEN humid00 ELSE NULL END +";
@@ -1304,7 +1304,158 @@ public class JDBCConnection {
         return data;
     }
     
-    //-------------------------------------End of PageST2C.java functions -----------------------------------------------------------//
+    //---------------------------------------- End of PageST2C.java functions ---------------------------------------------------------//
+
+    //------------------------------------- Functions for PageST3C.java functions ----------------------------------------------------//
+    public ArrayList<String> getDates (String increment, String startDate) { 
+        ArrayList<String> dates = new ArrayList<>(); 
+        dates.add(startDate);
+        Integer tempInt = 0;
+
+        if (increment.equals("year")) {  
+            tempInt = Integer.valueOf(dates.get(1)); 
+            tempInt += 1;
+            dates.add(tempInt.toString());
+
+            tempInt = Integer.valueOf(dates.get(2)); 
+            tempInt += 1;
+            dates.add(tempInt.toString());
+        }
+        else if (increment.equals("halfDecade")) { 
+
+            tempInt = Integer.valueOf(dates.get(0)); 
+            tempInt += 5;
+            dates.add(tempInt.toString());
+
+            tempInt = Integer.valueOf(dates.get(1)); 
+            tempInt += 5;
+            dates.add(tempInt.toString());
+        }
+        else if (increment.equals("decade")) { 
+            tempInt = Integer.valueOf(dates.get(0)); 
+            tempInt += 10;
+            dates.add(tempInt.toString());
+
+            tempInt = Integer.valueOf(dates.get(1)); 
+            tempInt += 10;
+            dates.add(tempInt.toString());
+        }
+        else { 
+            return dates;
+        }
+
+        return dates;
+    }
+    
+    public ArrayList<ArrayList<String>> getMetricImpact(String date, String increment, String station) { 
+
+        ArrayList<ArrayList<String>> data = new ArrayList<>();
+        System.out.println(data);
+        ArrayList<String> dates = getDates(increment, date);
+        Connection connection = null;
+        String query = "";
 
 
+        try {
+            connection = DriverManager.getConnection(DATABASE);
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            query += "WITH sumData1 AS (";
+            query += "SELECT stationID, date, sum(precipitation) AS rain, sum(evaporation) AS evap,";
+            query += "sum(MaxTemp) AS max, sum(MinTemp) AS min, sum(Sunshine) AS sun, ";
+            query += "sum(humid00 + humid03 + humid06 + humid09 + humid12 + humid15 + humid18 + humid21) AS humid, ";
+            query += "sum(OKTA03 + OKTA06 + OKTA09 + OKTA12 + OKTA15 + OKTA18 + OKTA21) AS cloud ";
+            query += "FROM weatherStation AS ws JOIN location as l on ws.stationid = l.site "; 
+            query += "WHERE l.name = '" + station + "' AND ws.Date > '" + dates.get(0) + "' AND ws.Date < '" + dates.get(1) + "' ";
+            query += "),";
+
+            query += "sumData2 AS (";
+            query += "SELECT stationID, date, sum(precipitation) AS rain, sum(evaporation) AS evap,";
+            query += "sum(MaxTemp) AS max, sum(MinTemp) AS min, sum(Sunshine) AS sun, ";
+            query += "sum(humid00 + humid03 + humid06 + humid09 + humid12 + humid15 + humid18 + humid21) AS humid, ";
+            query += "sum(OKTA03 + OKTA06 + OKTA09 + OKTA12 + OKTA15 + OKTA18 + OKTA21) AS cloud ";
+            query += "FROM weatherStation AS ws JOIN location as l on ws.stationid = l.site "; 
+            query += "WHERE l.name = '" + station + "' AND ws.Date > '" + dates.get(1) + "' AND ws.Date < '" + dates.get(2) + "' ";
+            query += "), ";
+
+            query += """
+                    combined as (
+                        SELECT round(sd1.rain,2) as Rain1,    round(sd2.rain,2) as Rain2,     round(((sd2.rain - sd1.rain) / sd1.rain),2) * 100 as "rainChange", 
+                            round(sd1.evap,2) as Evap1,    round(sd2.evap,2) as Evap2,     round(((sd2.evap - sd1.evap) / sd1.evap),2) * 100 as "EvaporationChange", 
+                            round(sd1.max,2) as MaxTemp1,  round(sd2.max,2) as MaxTemp2,   round(((sd2.max - sd1.max) / sd1.max),2) * 100 as "MaxTempChange", 
+                            round(sd1.min,2) as MinTemp1,  round(sd2.min,2) as MinTemp2,   round(((sd2.min - sd1.min) / sd1.min),2) * 100 as "MinTempChange", 
+                            round(sd1.sun,2) as Sun1,      round(sd2.sun,2) as Sun2,       round(((sd2.sun - sd1.sun) / sd1.sun),2) * 100 as "SunshineChange",
+                            round(sd1.humid,2) as Humid1,  round(sd2.humid,2) as Humid2,   round(((sd2.humid - sd1.humid) / sd1.humid),2) * 100 as "HumidityChange",  
+                            round(sd1.cloud,2) as Cloud1,  round(sd2.cloud,2) as Cloud2,   round(((sd2.cloud - sd1.cloud) / sd1.cloud),2) * 100 as "CloudAmountChange"
+                        
+                        FROM sumData1 as sd1 JOIN sumdata2 as sd2 
+                        )
+
+                        select * 
+                        from (
+                        SELECT 'Rain' AS Metric, Rain1 AS Value1, Rain2 AS Value2, rainChange AS ChangePercent FROM combined
+                        UNION ALL
+                        SELECT 'Evaporation', Evap1, Evap2, EvaporationChange FROM combined
+                        UNION ALL
+                        SELECT 'MaxTemp', MaxTemp1, MaxTemp2, MaxTempChange FROM combined
+                        UNION ALL
+                        SELECT 'MinTemp', MinTemp1, MinTemp2, MinTempChange FROM combined
+                        UNION ALL
+                        SELECT 'Sunshine', Sun1, Sun2, SunshineChange FROM combined
+                        UNION ALL
+                        SELECT 'Humidity', Humid1, Humid2, HumidityChange FROM combined
+                        UNION ALL
+                        SELECT 'CloudAmount', Cloud1, Cloud2, CloudAmountChange FROM combined
+                        ) as results 
+                        order by ChangePercent
+                        ;
+                    """;
+
+                    System.out.println(query);
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            while (results.next()) {
+                // Lookup the columns we need
+                String  metric = results.getString("Metric");
+                int value1  = results.getInt("Value1");
+                int value2 = results.getInt("Value2"); 
+                int changePercent = results.getInt("ChangePercent");
+
+                String value1String = Integer.toString(value1);
+                String value2String = Integer.toString(value2);
+                String changeString = Integer.toString(changePercent);
+
+                ArrayList<String> currRow = new ArrayList<>();
+
+                currRow.add(metric);
+                currRow.add(value1String); 
+                currRow.add(value2String); 
+                currRow.add(changeString); 
+                data.add(currRow);
+            }
+            
+            
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the flags     
+        return data;
+    }
 }

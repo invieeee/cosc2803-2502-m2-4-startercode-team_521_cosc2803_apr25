@@ -885,8 +885,8 @@ public class JDBCConnection {
         return html;
     }
 
-    public ArrayList<String> getStationId(){
-        ArrayList<String> stationID = new ArrayList<String>();
+    public ArrayList<String> getStations(){
+        ArrayList<String> stations = new ArrayList<String>();
         
         Connection connection = null;
 
@@ -901,7 +901,7 @@ public class JDBCConnection {
 
             // The SQL Query to be executed 
             String query = """
-                            SELECT DISTINCT l.site
+                            SELECT DISTINCT l.name
                             FROM location l
                             INNER JOIN weatherstation ws
                             ON l.site = ws.stationid;
@@ -913,13 +913,13 @@ public class JDBCConnection {
             // Process all of the results
             while (results.next()) {
                 // Lookup the columns we need
-                String site = results.getString("site");
+                String stationName = results.getString("name");
 
                 // Create an FLAG Object
-                String stationIDObj = new String(site);
+                String stationObj = new String(stationName);
 
                 // Add the FLAG object to the flags array
-                stationID.add(stationIDObj);
+                stations.add(stationObj);
             }
 
             // Close the statement because we are done with it
@@ -940,7 +940,7 @@ public class JDBCConnection {
         }
 
         // Finally we return all of the countries
-        return stationID;
+        return stations;
     }
     
 

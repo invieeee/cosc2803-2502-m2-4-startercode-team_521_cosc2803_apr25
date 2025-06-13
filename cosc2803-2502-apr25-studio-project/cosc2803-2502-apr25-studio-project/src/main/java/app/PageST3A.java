@@ -153,6 +153,29 @@ public class PageST3A implements Handler {
 
 
 
+        String metric_drop = context.formParam("metric_drop");
+        String station_drop = context.formParam("station_drop");
+        String start1_drop = context.formParam("start1_drop");
+        String end1_drop = context.formParam("end1_drop");
+        String start2_drop = context.formParam("start2_drop");
+        String end2_drop = context.formParam("end2_drop");
+
+        if (metric_drop == null || station_drop == null || start1_drop == null || end1_drop == null || start2_drop == null || end2_drop == null) {
+            // If NULL, nothing to show, therefore we make some "no results" HTML
+            html = html + "<h2><i>No Results to shown for table 1</i></h2>";
+        } else {
+            // If NOT NULL, then lookup the movie by type!
+            html = html + "<h3>Table 1</h3>";
+            html = html + "<table>";
+            html = html + "<th>Weather Station</th>";
+            html = html + "<th>Average for 1st Time Period</th>";
+            html = html + "<th>Average for 2nd Time Period</th>";
+            html = html + "<th>%Change</th>";
+            html = html + "<th>Difference from chosen station</th>";
+            html = html + getWS3HTML(metric_drop, station_drop, start1_drop, end1_drop, start2_drop, end2_drop);
+            html = html + "</table>";
+        }
+
         // Close Content div
         html = html + "</div>";
 
@@ -207,6 +230,68 @@ public class PageST3A implements Handler {
                 html = html + "<td>" + name + "</td>";
                 html = html + "<td>" + region + "</td>";
                 html = html + "<td>" + lat + "</td>";
+                html = html + "</tr>";
+            
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the movie titles
+        return html;
+    }
+
+    public String getWS3HTML(String metric, String station, String start1, String end1, String start2, String end2) {
+
+        // Create the ArrayList to return - of Strings for the movie titles
+        String html = "";
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(JDBCConnection.DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT site, name, region, lat FROM location WHERE trim(state) = '"
+                            + state + "' AND (lat BETWEEN +" + latStart + " AND " + latEnd +") GROUP BY site ORDER BY " + T1 + " " + sort1 + ';';
+
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            System.out.println(results);
+
+            while (results.next()) {
+                String ws = results.getString("site");
+                String avg1 = results.getString("name");
+                String avg2 = results.getString("region");
+                String change = results.getString("lat");
+                String difference = results.getString("lat");
+
+                html = html + "<tr>";
+                html = html + "<td>" + ws + "</td>";
+                html = html + "<td>" + avg1 + "</td>";
+                html = html + "<td>" + avg2 + "</td>";
+                html = html + "<td>" + change + "</td>";
+                html = html + "<td>" + difference + "</td>";
                 html = html + "</tr>";
             
             }

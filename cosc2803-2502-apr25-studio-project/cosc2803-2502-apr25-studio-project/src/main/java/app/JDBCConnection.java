@@ -1458,4 +1458,124 @@ public class JDBCConnection {
         // Finally we return all of the flags     
         return data;
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+public String getClimateComparison(String startDate1, String endDate1, String startDate2, String endDate2, String referenceMetric, String[] compareMetrics) {
+
+        String html = "<table border='1' style='border-collapse: collapse; width: 100%;'>";
+        html = html + "<tr><th>Metric</th><th>Total (" + startDate1 + " to " + endDate1 + ")</th><th>Total (" + startDate2 + " to " + endDate2 + ")</th><th>% Change</th><th>Difference from " + referenceMetric + "</th></tr>";
+
+        Connection connection = null;
+        Statement statement = null;
+        ResultSet resultSet1 = null;
+        ResultSet resultSet2 = null;
+
+        double refTotal1 = 0;
+        double refTotal2 = 0;
+
+        double[] total1 = new double[compareMetrics.length];
+        double[] total2 = new double[compareMetrics.length];
+        
+        try {
+            // Connect to JDBC database
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+
+            StringBuilder selectBuilder = new StringBuilder();
+            selectBuilder.append("SUM(").append(referenceMetric).append(") AS ref");
+            for (int i = 0; i < compareMetrics.length; i++) {
+                selectBuilder.append(", SUM(").append(compareMetrics[i]).append(") AS metric").append(i);
+            }
+
+            String query1 = "SELECT " + selectBuilder + " FROM WeatherStation WHERE Date >= '" + startDate1 + "' AND Date <= '" + endDate1 + "'";
+            resultSet1 = statement.executeQuery(query1);
+            if (resultSet1.next()) {
+                refTotal1 = resultSet1.getDouble("ref");
+                for (int i = 0; i < compareMetrics.length; i++) {
+                    total1[i] = resultSet1.getDouble("metric" + i);
+                }
+            }
+
+            String query2 = "SELECT " + selectBuilder + " FROM WeatherStation WHERE Date >= '" + startDate2 + "' AND Date <= '" + endDate2 + "'";
+            resultSet2 = statement.executeQuery(query2);
+            if (resultSet2.next()) {
+                refTotal2 = resultSet2.getDouble("ref");
+                for (int i = 0; i < compareMetrics.length; i++) {
+                    total2[i] = resultSet2.getDouble("metric" + i);
+                }
+            }
+
+            double refChange = ((refTotal2 - refTotal1) / refTotal1) * 100;
+            html = html + "<tr><td><b>" + referenceMetric + "</b></td>";
+            html = html + "<td><b>" + String.format("%.2f", refTotal1) + "</b></td>";
+            html = html + "<td><b>" + String.format("%.2f", refTotal2) + "</b></td>";
+            html = html + "<td><b>" + String.format("%+.2f%%", refChange) + "</b></td>";
+            html = html + "<td><b>0%</b></td></tr>";
+
+            for (int i = 0; i < compareMetrics.length; i++) {
+                String metric = compareMetrics[i];
+                double change = ((total2[i] - total1[i]) / total1[i]) * 100;
+                double diffFromRef = change - refChange;
+
+                html = html + "<tr><td>" + metric + "</td>";
+                html = html + "<td>" + String.format("%.2f", total1[i]) + "</td>";
+                html = html + "<td>" + String.format("%.2f", total2[i]) + "</td>";
+                html = html + "<td>" + String.format("%+.2f%%", change) + "</td>";
+                html = html + "<td>" + String.format("%+.2f%%", diffFromRef) + "</td></tr>";
+            }
+
+            html = html + "</table>";
+        
+         } catch (SQLException e) {
+        
+             System.err.println(e.getMessage());
+         } finally {
+             try { if (resultSet1 != null) resultSet1.close(); } catch (SQLException e) {}
+             try { if (resultSet2 != null) resultSet1.close(); } catch (SQLException e) {}
+             try { if (statement != null) statement.close(); } catch (SQLException e) {}
+             try { if (connection != null) connection.close(); } catch (SQLException e) {}
+         }
+
+        return html;
+    }
 }
+
+
+
+
+
+
+
+
+
+

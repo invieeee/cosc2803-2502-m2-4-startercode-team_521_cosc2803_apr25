@@ -76,17 +76,23 @@ public class PageST3B implements Handler {
         html = html + "<button type='reset' style='position: absolute; top: 10px; right: 10px; '>Reset</button>";
 
         //select dates
-        html = html + "<strong>Select date range:</strong><br>";
+        html = html + "<strong>Select date range 1:</strong><br>";
         html = html + "<label>Start Date:</label><br>";
-        html = html + "<input type='date' name='startDate' required><br><br>";
+        html = html + "<input type='date' name='startDate1' required><br><br>";
         html = html + "<label>End date:</label><br>";
-        html = html + "<input type='date' name='endDate' required<br><br>";
+        html = html + "<input type='date' name='endDate1' required<br><br>";
+
+        html = html + "<strong><br>Select date range 2:</strong><br>";
+        html = html + "<label>Start Date:</label><br>";
+        html = html + "<input type='date' name='startDate2' required><br><br>";
+        html = html + "<label>End date:</label><br>";
+        html = html + "<input type='date' name='endDate2' required<br><br>";
 
         //group-by which
-        html = html + "<br><strong>Group by:</strong><br>";
-        html = html + "<input type='radio' name='groupBy' value='year' required> Year<br>";
-        html = html + "<input type='radio' name='groupBy' value='quarter' required> Quarter<br>";
-        html = html + "<input type='radio' name='groupBy' value='halfDecade' required> Half Decade<br>";
+        // html = html + "<br><strong>Group by:</strong><br>";
+        // html = html + "<input type='radio' name='groupBy' value='year' required> Year<br>";
+        // html = html + "<input type='radio' name='groupBy' value='quarter' required> Quarter<br>";
+        // html = html + "<input type='radio' name='groupBy' value='halfDecade' required> Half Decade<br>";
 
         //reference metrics
         html = html + "<br><strong>Choose a reference metric:</strong><br>";
@@ -135,6 +141,20 @@ public class PageST3B implements Handler {
         // RIGHT SIDE BEGINS
         html = html + "<div style='width: 60%; padding: 20px; max-height: 80vh; overflow-y: auto;'>";
         html = html + "<h2>Data Display</h2>";
+
+        String startDate1 = context.queryParam("startDate1");
+        String endDate1 = context.queryParam("endDate1");
+        String startDate2 = context.queryParam("startDate2");
+        String endDate2 = context.queryParam("endDate2");
+        String referenceMetric = context.queryParam("referenceMetric");
+        String[] compareMetrics = context.queryParams("compareMetrics").toArray(new String[0]);
+
+        JDBCConnection jdbc = new JDBCConnection();
+        String tableHTML = jdbc.getClimateComparison(startDate1, endDate1, startDate2, endDate2, referenceMetric, compareMetrics);
+
+        html = html + tableHTML;
+
+
         
         
         
@@ -174,5 +194,9 @@ public class PageST3B implements Handler {
         // Makes Javalin render the webpage
         context.html(html);
     }
+
+
+
+    
 
 }

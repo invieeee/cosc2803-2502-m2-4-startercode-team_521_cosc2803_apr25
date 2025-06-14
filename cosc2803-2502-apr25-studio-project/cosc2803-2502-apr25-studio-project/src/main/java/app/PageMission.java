@@ -114,13 +114,6 @@ import java.sql.Statement;
 
           html = html + "</div>";
 
-
-
-
-
-
-
-
           // Finish the List HTML - stop modifying from here
           html = html + "</ul>";
 

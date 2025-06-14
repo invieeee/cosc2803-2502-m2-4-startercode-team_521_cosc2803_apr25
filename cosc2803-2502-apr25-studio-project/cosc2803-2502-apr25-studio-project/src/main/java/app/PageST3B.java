@@ -117,26 +117,10 @@ public class PageST3B implements Handler {
         html = html + "<br><br><button type='submit'>GO!</button>";
         //html = "</form>";
 
-
-
-
-
-       
-        
-        
-
-
-
-
-
-
-
-
-
-        
-        
         //END OF LEFT (FILTER)
         html = html + "</div>";
+
+        
 
         // RIGHT SIDE BEGINS
         html = html + "<div style='width: 60%; padding: 20px; max-height: 80vh; overflow-y: auto;'>";
@@ -156,21 +140,7 @@ public class PageST3B implements Handler {
 
 
         
-        
-        
-        
-
-
-
-
-        
-        
-        
-        
-        
-        
-        
-        
+    
         
         //RIGHT SIDE ENDS
         html = html + "</div>";
@@ -194,9 +164,5 @@ public class PageST3B implements Handler {
         // Makes Javalin render the webpage
         context.html(html);
     }
-
-
-
-    
 
 }

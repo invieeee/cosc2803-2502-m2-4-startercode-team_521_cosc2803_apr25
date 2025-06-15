@@ -73,7 +73,7 @@ public class PageST3A implements Handler {
             """;
         
         //html for form
-        html = html + "<form action='/page2A.html' method='post'>";
+        html = html + "<form action='/page3A.html' method='post'>";
 
         //JDBC Connection
         JDBCConnection jdbc = new JDBCConnection();
@@ -101,42 +101,48 @@ public class PageST3A implements Handler {
         html = html + "   </div>";
 
         html = html + "<div class='form-group'>";
+        html = html + "<label for='numWS_textbox'>Select the number of stations to compare with (Textbox)</label>";
+        html = html + "<input class='form-control' id='numWS_textbox' name='numWS_textbox'>";
+        html = html + "</div>";
+
+        html = html + "<div class='form-group'>";
         html = html + "<label for='start1_date'>Select the first start date (Dropdown) </label>";
-        html = html + "<input type='date' id='start1_date' min='1970-01-01' max='2020-12-09' required>";
+        html = html + "<input type='date' id='start1_date' name='start1_date' min='1970-01-01' max='2020-12-09'>";
         html = html + "</label>";
         html = html + "</div>";
 
         html = html + "<div class='form-group'>";
         html = html + "<label for='end1_date'>Select the first end date (Dropdown) </label>";
-        html = html + "<input type='date' id='end1_date' min='1970-01-01' max='2020-12-09' required>";
+        html = html + "<input type='date' id='end1_date' name='end1_date' min='1970-01-01' max='2020-12-09'>";
         html = html + "</label>";
         html = html + "</div>";
 
         html = html + "<div class='form-group'>";
         html = html + "<label for='start2_date'>Select the second start date (Dropdown) </label>";
-        html = html + "<input type='date' id='start2_date' min='1970-01-01' max='2020-12-09' required>";
+        html = html + "<input type='date' id='start2_date' name='start2_date' min='1970-01-01' max='2020-12-09'>";
         html = html + "</label>";
         html = html + "</div>";
 
         html = html + "<div class='form-group'>";
         html = html + "<label for='end2_date'>Select the second end date (Dropdown) </label>";
-        html = html + "<input type='date' id='end2_date' min='1970-01-01' max='2020-12-09' required>";
+        html = html + "<input type='date' id='end2_date' name='end2_date' min='1970-01-01' max='2020-12-09'>";
         html = html + "</label>";
         html = html + "</div>";
 
-        html = html + "   <button type='submit'>Submit</button>";
+        html = html + "<button type='submit'>Submit</button>";
 
         html = html + "</form>";
 
         //Get the Form Data
         String metric_drop = context.formParam("metric_drop");
         String station_drop = context.formParam("station_drop");
+        String numWS_textbox = context.formParam("numWS_textbox");
         String start1_date = context.formParam("start1_date");
-        String start2_date = context.formParam("start2_date");
         String end1_date = context.formParam("end1_date");
+        String start2_date = context.formParam("start2_date");
         String end2_date = context.formParam("end2_date");
 
-        if (metric_drop == null || station_drop == null || start1_date == null || start2_date == null || end1_date == null ||
+        if (metric_drop == null || station_drop == null || numWS_textbox == null || numWS_textbox == "" || start1_date == null || end1_date == null || start2_date == null ||
         end2_date == null) {
             // If NULL, nothing to show, therefore we make some "no results" HTML
             html = html + "<h2><i>No Results to shown for table 1</i></h2>";
@@ -145,34 +151,11 @@ public class PageST3A implements Handler {
             html = html + "<h3>Table 1</h3>";
             html = html + "<table>";
             html = html + "<th>Weather Station</th>";
-            html = html + "<th>Average" + metric_drop + " from (" + start1_date + " to " + end1_date + ")</th>";
-            html = html + "<th>Average" + metric_drop + " from (" + start2_date + " to " + end2_date + ")</th>";
-            html = html + getWSCompare(metric_drop, station_drop, start1_date, start2_date, end1_date, end2_date);
-            html = html + "</table>";
-        }
-
-
-
-        String metric_drop = context.formParam("metric_drop");
-        String station_drop = context.formParam("station_drop");
-        String start1_drop = context.formParam("start1_drop");
-        String end1_drop = context.formParam("end1_drop");
-        String start2_drop = context.formParam("start2_drop");
-        String end2_drop = context.formParam("end2_drop");
-
-        if (metric_drop == null || station_drop == null || start1_drop == null || end1_drop == null || start2_drop == null || end2_drop == null) {
-            // If NULL, nothing to show, therefore we make some "no results" HTML
-            html = html + "<h2><i>No Results to shown for table 1</i></h2>";
-        } else {
-            // If NOT NULL, then lookup the movie by type!
-            html = html + "<h3>Table 1</h3>";
-            html = html + "<table>";
-            html = html + "<th>Weather Station</th>";
-            html = html + "<th>Average for 1st Time Period</th>";
-            html = html + "<th>Average for 2nd Time Period</th>";
+            html = html + "<th>Average1</th>";
+            html = html + "<th>Average2</th>";
             html = html + "<th>%Change</th>";
-            html = html + "<th>Difference from chosen station</th>";
-            html = html + getWS3HTML(metric_drop, station_drop, start1_drop, end1_drop, start2_drop, end2_drop);
+            html = html + "<th>Difference</th>";
+            html = html + getWS3HTML(metric_drop, start1_date, end1_date, start2_date, end2_date, numWS_textbox);
             html = html + "</table>";
         }
 
@@ -195,7 +178,7 @@ public class PageST3A implements Handler {
         context.html(html);
     }
 
-    public String getWSCompare(String metric_drop, String station_drop, String start1_date, String start2_date, String end1_date, String end2_date) {
+    public String getWS3HTML(String metric, String start1, String end1, String start2, String end2, String numWS) {
 
         // Create the ArrayList to return - of Strings for the movie titles
         String html = "";
@@ -212,79 +195,41 @@ public class PageST3A implements Handler {
             statement.setQueryTimeout(30);
 
             // The Query
-            String query = "SELECT site, name, region, lat FROM location WHERE trim(state) = '"
-                            + state + "' AND (lat BETWEEN +" + latStart + " AND " + latEnd +") GROUP BY site ORDER BY " + T1 + " " + sort1 + ';';
+            String query = "WITH Avg AS (SELECT l.name, ws.stationid,AVG(CASE WHEN ws.date BETWEEN '"+ start1 + "' AND '" 
+                            + end1 +"' THEN ws." + metric + " ELSE NULL END) AS avg1, AVG(CASE WHEN ws.date BETWEEN '"+ start2 + "' AND '"
+                            + end2 + "' THEN ws." + metric + """
+                             ELSE NULL END) AS avg2 
+                            FROM weatherstation ws 
+                            JOIN location l ON l.site=ws.stationid 
+                            GROUP BY l.name, ws.stationid),
+                            ChangeRate AS (
+                                SELECT name,stationid, (((avg1 - avg2)/avg1)*100) AS change
+                                FROM Avg
+                                GROUP BY name, stationid),
+                            Row1 AS (
+                                SELECT stationid, change
+                                FROM ChangeRate
+                                LIMIT 1),
+                            Difference AS (
+                                SELECT cr.stationid,(cr.change - r.change) AS diff
+                                FROM ChangeRate cr
+                                CROSS JOIN Row1 r)
+                            SELECT a.name AS ws, a.avg1, a.avg2, cr.change, d.diff AS difference
+                            FROM Avg a
+                            JOIN ChangeRate cr ON a.name = cr.name AND a.stationid = cr.stationid
+                            JOIN Difference d ON d.stationid = a.stationid AND a.stationid = d.stationid
+                            LIMIT""" + " " + numWS;
 
             // Get Result
             ResultSet results = statement.executeQuery(query);
             System.out.println(results);
 
             while (results.next()) {
-                String site = results.getString("site");
-                String name = results.getString("name");
-                String region = results.getString("region");
-                String lat = results.getString("lat");
-
-                html = html + "<tr>";
-                html = html + "<td>" + site + "</td>";
-                html = html + "<td>" + name + "</td>";
-                html = html + "<td>" + region + "</td>";
-                html = html + "<td>" + lat + "</td>";
-                html = html + "</tr>";
-            
-            }
-
-            // Close the statement because we are done with it
-            statement.close();
-        } catch (SQLException e) {
-            // If there is an error, lets just pring the error
-            System.err.println(e.getMessage());
-        } finally {
-            // Safety code to cleanup
-            try {
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                // connection close failed.
-                System.err.println(e.getMessage());
-            }
-        }
-
-        // Finally we return all of the movie titles
-        return html;
-    }
-
-    public String getWS3HTML(String metric, String station, String start1, String end1, String start2, String end2) {
-
-        // Create the ArrayList to return - of Strings for the movie titles
-        String html = "";
-
-        // Setup the variable for the JDBC connection
-        Connection connection = null;
-
-        try {
-            // Connect to JDBC database
-            connection = DriverManager.getConnection(JDBCConnection.DATABASE);
-
-            // Prepare a new SQL Query & Set a timeout
-            Statement statement = connection.createStatement();
-            statement.setQueryTimeout(30);
-
-            // The Query
-            String query = "SELECT site, name, region, lat FROM location WHERE trim(state) = '"
-                            + state + "' AND (lat BETWEEN +" + latStart + " AND " + latEnd +") GROUP BY site ORDER BY " + T1 + " " + sort1 + ';';
-
-            // Get Result
-            ResultSet results = statement.executeQuery(query);
-            System.out.println(results);
-
-            while (results.next()) {
-                String ws = results.getString("site");
-                String avg1 = results.getString("name");
-                String avg2 = results.getString("region");
-                String change = results.getString("lat");
-                String difference = results.getString("lat");
+                String ws = results.getString("ws");
+                String avg1 = results.getString("avg1");
+                String avg2 = results.getString("avg2");
+                String change = results.getString("change");
+                String difference = results.getString("difference");
 
                 html = html + "<tr>";
                 html = html + "<td>" + ws + "</td>";

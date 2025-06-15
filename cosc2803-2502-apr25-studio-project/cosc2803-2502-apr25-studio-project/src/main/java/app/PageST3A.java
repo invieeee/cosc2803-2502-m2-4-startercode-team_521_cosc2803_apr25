@@ -68,9 +68,11 @@ public class PageST3A implements Handler {
         html = html + "<div class='content'>";
 
         // Add HTML for the page content
-        html = html + """
-            <p>Use the box below to filter and sort for data: </p>
-            """;
+        
+        html = html + "<div style= 'display: flex;'>";
+        html = html + "<div style= 'text-align: left; width: 35%; background-color: #e0f7fa; padding: 20px; margin: 10px 10px; position: relative; box-shadow:0 0 5px grey;'>";
+
+        html = html + "<h3>Filter & Sort</h3>";
         
         //html for form
         html = html + "<form action='/page3A.html' method='post'>";
@@ -129,9 +131,13 @@ public class PageST3A implements Handler {
         html = html + "</label>";
         html = html + "</div>";
 
-        html = html + "<button type='submit'>Submit</button>";
+        html = html + "</br><button type='submit'>Submit</button>";
 
         html = html + "</form>";
+
+        html = html + "</div>";
+
+        html = html +"<div style='display:flex; flex-direction:column; flex-grow:8;'>";
 
         //Get the Form Data
         String metric_drop = context.formParam("metric_drop");
@@ -158,6 +164,8 @@ public class PageST3A implements Handler {
             html = html + getWS3HTML(metric_drop, start1_date, end1_date, start2_date, end2_date, numWS_textbox);
             html = html + "</table>";
         }
+
+        html = html +"</div>";
 
         // Close Content div
         html = html + "</div>";

@@ -32,7 +32,7 @@ public class PageST2A implements Handler {
 
         // Add some Head information
         html = html + "<head>" + 
-               "<title>Subtask 2.1</title>";
+               "<title>Subtask 2.A</title>";
 
         // Add some CSS (external file)
         html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";
@@ -60,7 +60,7 @@ public class PageST2A implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>Subtask 2.A</h1>
+                <h1>Climate By Weather Station</h1>
             </div>
         """;
 
@@ -68,19 +68,12 @@ public class PageST2A implements Handler {
         html = html + "<div class='content'>";
 
         // Add HTML for the page content
-        html = html + """
-            <p>Use the box below to filter and sort for data: </p>
-            """;
         
-        /* Add HTML for the web form
-         * We are giving two ways here
-         *  - one for a text box
-         *  - one for a drop down
-         * 
-         * Whitespace is used to help us understand the HTML!
-         * 
-         * IMPORTANT! the action specifies the URL for POST!
-         */
+        html = html + "<div style= 'display: flex;'>";
+        html = html + "<div style= 'text-align: left; width: 35%; background-color: #e0f7fa; padding: 20px; margin: 10px 10px; position: relative; box-shadow:0 0 5px grey;'>";
+
+        html = html + "<h3>Filter & Sort</h3>";
+        
         html = html + "<form action='/page2A.html' method='post'>";
         
         html = html + "   <div class='form-group'>";
@@ -162,9 +155,13 @@ public class PageST2A implements Handler {
         html = html + "      </select>";
         html = html + "   </div>";
 
-        html = html + "   <button type='submit'>Submit</button>";
+        html = html + "   </br><button type='submit'>Submit</button>";
 
         html = html + "</form>";
+
+        html = html + "</div>";
+
+        html = html +"<div style='display:flex; flex-direction:column; flex-grow:8;'>";
 
         //Get the Form Data
         String state_drop = context.formParam("state_drop");
@@ -206,6 +203,8 @@ public class PageST2A implements Handler {
             html = html + getWS2HTML(state_drop, latStart_textbox, latEnd_textbox, metric_drop, T2_drop, sort2_drop);
             html = html + "</table>";
         }
+
+        html = html + "</div>"+"</div>";
 
         // Close Content div
         html = html + "</div>";

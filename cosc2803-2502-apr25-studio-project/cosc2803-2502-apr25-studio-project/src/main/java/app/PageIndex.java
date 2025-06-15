@@ -76,7 +76,7 @@ public class PageIndex implements Handler {
         html = html + "<div class='content'>";
 
         html = html + "<div style='display: flex; justify-content: space-around; margin-top: 20px;'>";
-        html = html +     "<div style='width: 80%; padding: 20px; border: 2px solid #4CAF50; border-radius: 10px; background-color: #f0f9f0;'>";
+        html = html + "<div style='width: 95%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #ffffff;'>";
 
         // Add HTML for the description about website
         html = html + """
@@ -85,7 +85,7 @@ public class PageIndex implements Handler {
                 in climate that can be determined by the change or variance of climate metrics over a period of time. 
                 The causes for climate change are not simple. Some of these causes could be internal or external factors 
                 such as changes in the solar cycle or volcanic eruptions.
-                </br>
+                </p><p>
                 Anthropomorphic climate change in specific is known as human-induced climate change. It happens due to 
                 human activities influencing climate trends. Examples of some of these human activities are burning fossil 
                 fuels, deforestation, land use change, livestock management, fertilisation of soil, waste management and 
@@ -100,12 +100,15 @@ public class PageIndex implements Handler {
         
         html = html +"</div>" + "</div>";
 
-        html = html + "<div style='display: flex; justify-content: space-around; margin-top: 20px;'>";
-        html = html +     "<div style='width: 45%; padding: 20px; border: 2px solid #4CAF50; border-radius: 10px; background-color: #f0f9f0;'>";
+        html = html + "<div style='display: flex; flex-direction: row; justify-content: space-around; margin-top: 20px;'>";
+        html = html + "<div style='width: 45%; padding: 80px 0; box-shadow: 0 0 5px grey; background-color: #ffffff;'>";
+        html = html + "<h2>Data is available from </br>the year 1970 to 2020!</h2>";
+        html = html + "</div>";
+
+        html = html +     "<div style='width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #ffffff;'>";
 
         //Add HTML for the year range for available data and highlighted topics
         html = html + """
-            <h2>Data is available from the year 1970 to 2020!</h2>
             <h3>Content available on this website:</h3>
             <ul style='text-align: left;'> 
                 <li>Our Mission</li>
@@ -122,14 +125,14 @@ public class PageIndex implements Handler {
         html = html + "</div>" + "</div>";
 
         html = html + "<div style='display: flex; justify-content: space-around; margin-top: 20px;'>";
-        html = html +     "<div style='width: 45%; padding: 20px; border: 2px solid #4CAF50; border-radius: 10px; background-color: #f0f9f0;'>";
+        html = html + "<div style='width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #ffffff;'>";
 
         // Get the ArrayList of Strings of all FLAGs
         ArrayList<String> flagNames = getFlags();
         //ArrayList<FLAG> flagNames = jdbc.getFlags();
 
         // Add HTML for the FLAG list
-        html = html + "<h2>All quality measurement flags in the climate database</h2>" + "<ul>";
+        html = html + "<h2>All quality measurement flags in the climate database</h2>" + "<ul style='text-align:left;'>";
 
         // Finally we can print out all of the FLAGs
         for (String name : flagNames) {
@@ -141,7 +144,7 @@ public class PageIndex implements Handler {
 
         html = html + "</div>";
 
-        html = html + "<div style='width: 45%; padding: 20px; border: 2px solid #4CAF50; border-radius: 10px; background-color: #f0f9f0;'>";
+        html = html + "<div style='width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #ffffff;'>";
 
         //Add HTML for weather station with lowest temp
         String WSLowTemp = jdbc.WSLowTemp();

@@ -61,7 +61,7 @@ public class PageST3C implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>Subtask 3.C</h1>
+                <h1>Similarities in Climate Metrics</h1>
             </div>
         """;
 
@@ -82,14 +82,14 @@ public class PageST3C implements Handler {
 
                         html = html + "<div style='margin-bottom: 10px; text-align: left;'>";
                             html = html + "<label for='Increment'><strong>Select:</strong></label><br>";
-                            html = html + "<input type='radio' id='year' name='increment' value='year'>";
-                            html = html + "<label for='year'>Year</label><br>";
+                            html = html + "<input type='radio' id='1' name='increment' value='1'>";
+                            html = html + "<label for='1'>Year</label><br>";
 
-                            html = html + "<input type='radio' id='hlafDecade' name='increment' value='halfDecade'>";
-                            html = html + "<label for='hlafDecade'>Half Decade</label><br>";
+                            html = html + "<input type='radio' id='5' name='increment' value='5'>";
+                            html = html + "<label for='5'>Half Decade</label><br>";
 
-                            html = html + "<input type='radio' id='halfDecade' name='increment' value='decade'>";
-                            html = html + "<label for='decade'>Decade</label><br>";
+                            html = html + "<input type='radio' id='10' name='increment' value='10'>";
+                            html = html + "<label for='10'>Decade</label><br>";
 
                         html = html + "</div>";
 
@@ -99,14 +99,36 @@ public class PageST3C implements Handler {
 
 
         html = html + "<div style='display: flex; justify-content: flex-start; gap: 5px; margin-left: 10px; margin-bottom: 20px;'>";
+        
+        html = html + "<div style='margin-bottom: 10px; text-align: left;'>";
+        html = html + "<label><strong>Select one climate metric:</strong></label><br>";
 
-        html = html + jdbc.getClimateMetricsHTML();
+        html = html + "<input type='radio' id='Precipitation' name='metric' value='Precipitation'>";
+        html = html + "<label for='Precipitation'>Precipitation</label><br>";
 
+        html = html + "<input type='radio' id='Evaporation' name='metric' value='Evaporation'>";
+        html = html + "<label for=Evaporation'>Evaporation</label><br>";
 
+        html = html + "<input type='radio' id='MaxTemp' name='metric' value='MaxTemp'>";
+        html = html + "<label for='MaxTemp'>Max Temp</label><br>";
+
+        html = html + "<input type='radio' id='MinTemp' name='metric' value='MinTemp'>";
+        html = html + "<label for='MinTemp'>Min Temp</label><br>";
+
+        html = html + "<input type='radio' id='Humidity' name='metric' value='Humidity'>";
+        html = html + "<label for='Humidity'>Humidity</label><br>";
+
+        html = html + "<input type='radio' id='Sunshine' name='metric' value='Sunshine'>";
+        html = html + "<label for='Sunshine'>Sunshine</label><br>";
+
+        html = html + "<input type='radio' id='CloudAmount' name='metric' value='CloudAmount'>";
+        html = html + "<label for='CloudAmount'>Cloud Amount</label><br>";
+
+        html = html + "</div>";
         html = html + "</div>";
         
         html = html + "<div style='display: flex; gap: 60px; margin-top: 50px; text-align: left;'>";
-        html = html + "<label for='station'><strong>Select start Year:</strong></label><br>";
+        html = html + "<label for='station'><strong>Select Weather Station Location:</strong></label><br>";
         html = html + "<select type='station_drop' id='station' name='station' required><br><br>";
         html = html + "<option> ESSENDON AIRPORT </option>";
 
@@ -115,10 +137,7 @@ public class PageST3C implements Handler {
 
        html = html + "<div style='display: flex; gap: 60px; margin-top: 50px; text-align: left;'>";
        //html = html + "<div style='margin: 15px 0;'><strong>Select start date and end date:</strong></div>";
-       html = html + "<div>";
-       html = html + "<label><input type='checkbox' id='summarise' name='summarise' value='true'> Summarise by State</label><br><br>";
-       html = html + "<label for='endDate'><strong>Select end date:</strong></label><br>";
-       html = html + "</div>";      
+  
 
        html = html + "</div>";
         html = html + "<br><br><button type='submit'>GO!</button>";
@@ -154,14 +173,22 @@ public class PageST3C implements Handler {
         }
 
         else {
-            ArrayList<ArrayList<String>> results = jdbc.getMetricImpact(startDate, increment, station);
+            ArrayList<ArrayList<String>> results = jdbc.getMetricImpact(startDate, increment, station, metric);
 
             if (results.isEmpty()) {
                 html = html + "<h2><i>No Results Found</i></h2>";
             }
 
             else {
-                html = html + "<h2>Results</h2><table border='1'><tr><th>Metric</th><th>Value1</th><th>Value3</th><th>Change</th></tr>";
+                Integer startDateInt = Integer.valueOf(startDate); 
+                Integer incrementInt = Integer.valueOf(increment); 
+
+                html = html + "<h2>Results</h2>";
+                html = html + "<table border='1'><tr>";
+                html = html + "<th>Metric</th>";
+                html = html + "<th>Total (" + startDateInt + " - " + (startDateInt + incrementInt) + ")</th>";
+                html = html + "<th>Total (" + (startDateInt + incrementInt) + " - " + (startDateInt + incrementInt + incrementInt) + ")</th>";
+                html = html + "<th>Change</th><th>CompareChange</th></tr>";
                 for (ArrayList<String> row : results) {
                     
                     html = html + "<tr>";

@@ -53,12 +53,12 @@ public class PageIndex implements Handler {
                 <a href='/'>Homepage</a>
                 <a href='mission.html'>Our Mission</a>
 		        <a href="equipment.html">Climate Equipment</a>
-                <a href='page2A.html'>Sub Task 2.A</a>
-                <a href='page2B.html'>Sub Task 2.B</a>
-                <a href='page2C.html'>Sub Task 2.C</a>
-                <a href='page3A.html'>Sub Task 3.A</a>
-                <a href='page3B.html'>Sub Task 3.B</a>
-                <a href='page3C.html'>Sub Task 3.C</a>
+                <a href='page2A.html'>Weather Stations</a>
+                <a href='page2B.html'>Climate Metrics</a>
+                <a href='page2C.html'>Climate Data Quality</a>
+                <a href='page3A.html'>Similar Stations</a>
+                <a href='page3B.html'>Similar Metrics</a>
+                <a href='page3C.html'>Impact Metrics</a>
             </div>
         """;
 
@@ -144,7 +144,7 @@ public class PageIndex implements Handler {
 
         html = html + "</div>";
 
-        html = html + "<div style='width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #ffffff;'>";
+        html = html + "<div style='color: white; width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color:rgb(49, 65, 45);'>";
 
         //Add HTML for weather station with lowest temp
         String WSLowTemp = jdbc.WSLowTemp();

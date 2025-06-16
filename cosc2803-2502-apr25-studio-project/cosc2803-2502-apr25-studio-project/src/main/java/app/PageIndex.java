@@ -144,7 +144,7 @@ public class PageIndex implements Handler {
 
         html = html + "</div>";
 
-        html = html + "<div style='color: white; width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color:rgb(49, 65, 45);'>";
+        html = html + "<div style='color: white; width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #1D4542;'>";
 
         //Add HTML for weather station with lowest temp
         String WSLowTemp = jdbc.WSLowTemp();
@@ -157,13 +157,30 @@ public class PageIndex implements Handler {
 
         html = html + "</div>" + "</div>";
 
+        html = html + "</br>";
+
         // Close Content div
         html = html + "</div>";
 
         // Footer
         html = html + """
             <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (ACC-Apr2025)</p>
+                <h2>What would you like to see next...</h2>
+                <div style='display:flex; flex-direction: row; gap: 20px;'>
+                <div style='display:flex; flex-direction: column;'>
+                <a href='/'>Homepage</a></br>
+                <a href='mission.html'>Our Mission</a></br>
+		        <a href="equipment.html">Climate Equipment</a></br>
+                <a href='page2A.html'>Weather Stations</a></br>
+                <a href='page2B.html'>Climate Metrics</a></br>
+                </div></br>
+                <div style='display:flex; flex-direction: column;'>
+                <a href='page2C.html'>Climate Data Quality</a></br>
+                <a href='page3A.html'>Similar Stations</a></br>
+                <a href='page3B.html'>Similar Metrics</a></br>
+                <a href='page3C.html'>Impact Metrics</a></br>
+                </div>
+                </div>
             </div>
         """;
 

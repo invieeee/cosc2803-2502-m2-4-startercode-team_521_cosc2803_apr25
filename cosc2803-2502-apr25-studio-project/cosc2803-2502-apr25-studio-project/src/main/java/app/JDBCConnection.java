@@ -703,18 +703,7 @@ public class JDBCConnection {
 
 
 
-    
-
-
-
-
-
-
-
-
-
-
-
+    /*-------------------------------------------JDBCConnection for STA----------------------------------------------------- */
 
     public ArrayList<String> getAllStates() {
         // Create the ArrayList of FlagQuality objects to return
@@ -734,7 +723,7 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             // The SQL Query to be executed 
-            String query = "SELECT distinct trim(upper(state)) AS state FROM location;";
+            String query = "SELECT distinct trim(upper(state)) AS state FROM location ORDER BY state;";
             
             // Put the SQL results into a result set
             ResultSet results = statement.executeQuery(query);
@@ -771,71 +760,6 @@ public class JDBCConnection {
         // Finally we return all of the countries
         return states;
     }
-
-    //Issue - not sure if the values should show jargon and the 3hr values
-    /*public ArrayList<String> getAllMetrics() {
-        // Create the ArrayList of FlagQuality objects to return
-        // Create an array called flags
-        ArrayList<String> metrics = new ArrayList<String>();
-
-        // Setup the variable for the JDBC connection
-        Connection connection = null;
-
-        try {
-            // Connect to JDBC database
-            connection = DriverManager.getConnection(DATABASE);
-
-            // Prepare a new SQL Query & Set a timeout
-            Statement statement = connection.createStatement();
-            // put in a timeout incase the db is not running
-            statement.setQueryTimeout(30);
-
-            // The SQL Query to be executed 
-            String query = """
-                            SELECT dataset FROM Descriptions
-                            WHERE dataset IN
-                            ('Precipitation', 'Evaporation', 'MaxTemp', 'MinTemp',
-                            'Humid00', 'Humid06', 'Humid09', 'Humid12', 'Humid15',
-                            'Humid18', 'Humid21', 'Sunshine', 'Okta00', 'Okta03',
-                            'Okta06', 'Okta09', 'Okta12', 'Okta15', 'Okta18', 'Okta12',
-                            'Okta15', 'Okta18', 'Okta21');
-                            """;
-            
-            // Put the SQL results into a result set
-            ResultSet results = statement.executeQuery(query);
-
-            // Process all of the results
-            while (results.next()) {
-                // Lookup the columns we need
-                String MetricName = results.getString(1);
-
-                // Create an FLAG Object
-                String MetricObj = new String(MetricName);
-
-                // Add the FLAG object to the flags array
-                metrics.add(MetricObj);
-            }
-
-            // Close the statement because we are done with it
-            statement.close();
-        } catch (SQLException e) {
-            // If there is an error, lets just pring the error
-            System.err.println(e.getMessage());
-        } finally {
-            // Safety code to cleanup
-            try {
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                // connection close failed.
-                System.err.println(e.getMessage());
-            }
-        }
-
-        // Finally we return all of the countries
-        return metrics;
-    }*/
 
     //html version of metrics
     public String getMetrics() {
@@ -904,7 +828,8 @@ public class JDBCConnection {
                             SELECT DISTINCT l.name
                             FROM location l
                             INNER JOIN weatherstation ws
-                            ON l.site = ws.stationid;
+                            ON l.site = ws.stationid
+                            ORDER BY l.name asc;
                             """;
             
             // Put the SQL results into a result set
@@ -942,7 +867,7 @@ public class JDBCConnection {
         // Finally we return all of the countries
         return stations;
     }
-    
+  /*-------------------------------------------end of JDBCConnection for STA---------------------------------------------- */  
 
 
 

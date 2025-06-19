@@ -161,7 +161,7 @@ public class PageST3A implements Handler {
             html = html + "<th>Average2</th>";
             html = html + "<th>%Change</th>";
             html = html + "<th>Difference</th>";
-            html = html + getWS3HTML(metric_drop, start1_date, end1_date, start2_date, end2_date, numWS_textbox);
+            html = html + getWS3HTML(metric_drop, station_drop, start1_date, end1_date, start2_date, end2_date, numWS_textbox);
             html = html + "</table>";
         }
 
@@ -186,7 +186,7 @@ public class PageST3A implements Handler {
         context.html(html);
     }
 
-    public String getWS3HTML(String metric, String start1, String end1, String start2, String end2, String numWS) {
+    public String getWS3HTML(String metric_drop, String station, String start1, String end1, String start2, String end2, String numWS) {
 
         // Create the ArrayList to return - of Strings for the movie titles
         String html = "";
@@ -202,42 +202,40 @@ public class PageST3A implements Handler {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
+            String metric = "";
+
+            if (metric_drop.equals("Humidity")){
+                metric = "(Humid00 + Humid03 + Humid06 + Humid09 + Humid12 + Humid15 + Humid18 + Humid21)";
+            }
+            else if (metric_drop.equals("Cloud Amount")){
+                metric = "(OKTA00 + OKTA03 + OKTA06 + OKTA09 + OKTA12 + OKTA15 + OKTA18 + OKTA21)";
+            }
+            else {
+                metric = "ws." + metric_drop;
+            }
+
             // The Query
-            String query = "WITH Avg AS (SELECT l.name, ws.stationid,AVG(CASE WHEN ws.date BETWEEN '"+ start1 + "' AND '" 
-                            + end1 +"' THEN ws." + metric + " ELSE NULL END) AS avg1, AVG(CASE WHEN ws.date BETWEEN '"+ start2 + "' AND '"
-                            + end2 + "' THEN ws." + metric + """
-                             ELSE NULL END) AS avg2 
-                            FROM weatherstation ws 
-                            JOIN location l ON l.site=ws.stationid 
-                            GROUP BY l.name, ws.stationid),
-                            ChangeRate AS (
-                                SELECT name,stationid, (((avg1 - avg2)/avg1)*100) AS change
-                                FROM Avg
-                                GROUP BY name, stationid),
-                            Row1 AS (
-                                SELECT stationid, change
-                                FROM ChangeRate
-                                LIMIT 1),
-                            Difference AS (
-                                SELECT cr.stationid,(cr.change - r.change) AS diff
-                                FROM ChangeRate cr
-                                CROSS JOIN Row1 r)
-                            SELECT a.name AS ws, a.avg1, a.avg2, cr.change, d.diff AS difference
-                            FROM Avg a
-                            JOIN ChangeRate cr ON a.name = cr.name AND a.stationid = cr.stationid
-                            JOIN Difference d ON d.stationid = a.stationid AND a.stationid = d.stationid
-                            LIMIT""" + " " + numWS;
+            String query1 = "";
+            query1 += "WITH Averages AS(SELECT l.name,";
+            query1 += "AVG(CASE WHEN ws.date BETWEEN '" + start1 + "' AND '" + end1 + "' THEN " + metric + " ELSE NULL END) AS avgref1,";
+            query1 += "AVG(CASE WHEN ws.date BETWEEN '" + start2 + "' AND '" + end2 + "' THEN " + metric + " ELSE NULL END) AS avgref2 ";
+            query1 += "FROM location l JOIN weatherstation ws ON l.site = ws.stationid WHERE l.name = '" + station + "' GROUP BY l.name),";
+            query1 += "Rate AS (SELECT (((avgref2-avgref1)/avgref1)*100) AS rateref FROM Averages),";
+            query1 += "Difference AS (SELECT (rateref-rateref) AS diff FROM Rate)";
+            query1 += "SELECT a.name, a.avgref1, a.avgref2, r.rateref, d.diff FROM Averages a JOIN Rate r JOIN Difference d;";
 
             // Get Result
-            ResultSet results = statement.executeQuery(query);
+            ResultSet results = statement.executeQuery(query1);
             System.out.println(results);
 
+            String change = "";
+
             while (results.next()) {
-                String ws = results.getString("ws");
-                String avg1 = results.getString("avg1");
-                String avg2 = results.getString("avg2");
-                String change = results.getString("change");
-                String difference = results.getString("difference");
+                String ws = results.getString("name");
+                String avg1 = results.getString("avgref1");
+                String avg2 = results.getString("avgref2");
+                change = results.getString("rateref");
+                String difference = results.getString("diff");
 
                 html = html + "<tr>";
                 html = html + "<td>" + ws + "</td>";
@@ -245,6 +243,36 @@ public class PageST3A implements Handler {
                 html = html + "<td>" + avg2 + "</td>";
                 html = html + "<td>" + change + "</td>";
                 html = html + "<td>" + difference + "</td>";
+                html = html + "</tr>";
+            
+            }
+
+            String query2 = "";
+            query2 += "WITH Averages AS(SELECT l.name,";
+            query2 += "AVG(CASE WHEN ws.date BETWEEN '" + start1 + "' AND '" + end1 + "' THEN " + metric + " ELSE NULL END) AS avgref1,";
+            query2 += "AVG(CASE WHEN ws.date BETWEEN '" + start2 + "' AND '" + end2 + "' THEN " + metric + " ELSE NULL END) AS avgref2 ";
+            query2 += "FROM location l JOIN weatherstation ws ON l.site = ws.stationid GROUP BY l.name),";
+            query2 += "Rate AS (SELECT name, (((avgref2-avgref1)/avgref1)*100) AS rateref FROM Averages),";
+            query2 += "Difference AS (SELECT name, (" + change + "-rateref) AS diff FROM Rate WHERE diff IS NOT NULL)";
+            query2 += "SELECT a.name, a.avgref1, a.avgref2, r.rateref, d.diff FROM Averages a ";
+            query2 += "JOIN Rate r ON r.name=a.name JOIN Difference d ON d.name=a.name ORDER BY r.rateref LIMIT "+ numWS +";";
+
+            ResultSet results2 = statement.executeQuery(query2);
+            System.out.println(results2);
+
+            while (results.next()) {
+                String ws = results.getString("name");
+                String avg1 = results.getString("avgref1");
+                String avg2 = results.getString("avgref2");
+                String change1 = results.getString("rateref");
+                String difference1 = results.getString("diff");
+
+                html = html + "<tr>";
+                html = html + "<td>" + ws + "</td>";
+                html = html + "<td>" + avg1 + "</td>";
+                html = html + "<td>" + avg2 + "</td>";
+                html = html + "<td>" + change1 + "</td>";
+                html = html + "<td>" + difference1 + "</td>";
                 html = html + "</tr>";
             
             }

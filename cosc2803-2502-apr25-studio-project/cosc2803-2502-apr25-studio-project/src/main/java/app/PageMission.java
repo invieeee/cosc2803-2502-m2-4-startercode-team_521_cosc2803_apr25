@@ -44,18 +44,18 @@ import java.sql.Statement;
          // Add the topnav
          // This uses a Java v15+ Text Block
          html = html + """
-             <div class='topnav'>
-                 <a href='/'>Homepage</a>
-                 <a href='mission.html'>Our Mission</a>
-		         <a href="equipment.html">Climate Equipment</a>
-                 <a href='page2A.html'>Sub Task 2.A</a>
-                 <a href='page2B.html'>Sub Task 2.B</a>
-                 <a href='page2C.html'>Sub Task 2.C</a>
-                 <a href='page3A.html'>Sub Task 3.A</a>
-                 <a href='page3B.html'>Sub Task 3.B</a>
-                 <a href='page3C.html'>Sub Task 3.C</a>
+            <div class='topnav'>
+                <a href='/'>Homepage</a>
+                <a href='mission.html'>Our Mission</a>
+		        <a href="equipment.html">Climate Equipment</a>
+                <a href='page2A.html'>Weather Stations</a>
+                <a href='page2B.html'>Climate Metrics</a>
+                <a href='page2C.html'>Climate Data Quality</a>
+                <a href='page3A.html'>Similar Stations</a>
+                <a href='page3B.html'>Similar Metrics</a>
+                <a href='page3C.html'>Impact Metrics</a>
             </div>
-         """;
+        """;
 
         // // Add header content block
          html = html + """

@@ -20,7 +20,7 @@ import java.util.ArrayList;
 public class JDBCConnection {
 
     // Name of database file (contained in database folder) (TESTING FILE)
-    public static final String DATABASE = "jdbc:sqlite:cosc2803-2502-apr25-studio-project/cosc2803-2502-apr25-studio-project/database/climateTesting.db";
+    public static final String DATABASE = "jdbc:sqlite:database/climateTesting.db";
 
     //name of database file (contained in database folder) (ACTUAL FILE)
     //public static final String DATABASE = "cosc2803-2502-apr25-studio-project/cosc2803-2502-apr25-studio-project/database/climate.db";

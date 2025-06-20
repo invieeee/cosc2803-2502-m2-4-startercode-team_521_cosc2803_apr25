@@ -31,12 +31,14 @@ public class PageEquip implements Handler {
         JDBCConnection jdbc = new JDBCConnection();
 
         // Create a simple HTML webpage in a String
-        String html = "<html>";
+          String html = "<!DOCTYPE html>";
+
+          html = html + "<html>";
 
         // Add some Head information
         html = html + "<head>" + 
                "<title>Climate Equipment</title>";
-
+        html = html + "<meta charset=\"utf-8\">";
         // Add some CSS (external file)
         html = html + """
                 "<link rel='stylesheet' type='text/css' href='common.css' />";

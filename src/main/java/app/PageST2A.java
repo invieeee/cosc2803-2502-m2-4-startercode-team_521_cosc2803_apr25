@@ -28,11 +28,14 @@ public class PageST2A implements Handler {
     @Override
     public void handle(Context context) throws Exception {
         // Create a simple HTML webpage in a String
-        String html = "<html>";
+          String html = "<!DOCTYPE html>";
+
+          html = html + "<html>";
 
         // Add some Head information
         html = html + "<head>" + 
                "<title>Weather Stations</title>";
+        html = html + "<meta charset=\"utf-8\">";
 
         // Add some CSS (external file)
         html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";

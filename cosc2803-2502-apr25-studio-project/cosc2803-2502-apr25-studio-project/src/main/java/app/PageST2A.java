@@ -212,7 +212,22 @@ public class PageST2A implements Handler {
         // Footer
         html = html + """
             <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (ACC-Apr2025)</p>
+                <h2>What would you like to see next...</h2>
+                <div style='display:flex; flex-direction: row; gap: 20px;'>
+                <div style='display:flex; flex-direction: column;'>
+                <a href='/'>Homepage</a></br>
+                <a href='mission.html'>Our Mission</a></br>
+		        <a href="equipment.html">Climate Equipment</a></br>
+                <a href='page2A.html'>Weather Stations</a></br>
+                <a href='page2B.html'>Climate Metrics</a></br>
+                </div></br>
+                <div style='display:flex; flex-direction: column;'>
+                <a href='page2C.html'>Climate Data Quality</a></br>
+                <a href='page3A.html'>Similar Stations</a></br>
+                <a href='page3B.html'>Similar Metrics</a></br>
+                <a href='page3C.html'>Impact Metrics</a></br>
+                </div>
+                </div>
             </div>
         """;
 

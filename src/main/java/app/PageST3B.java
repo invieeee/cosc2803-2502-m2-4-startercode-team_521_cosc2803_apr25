@@ -75,7 +75,7 @@ public class PageST3B implements Handler {
         html = html + "<div style='width: 100%; text-align: center;'><h2>Filter & Sort</h2></div>";
         //buttons etc. go here:
         html = html + "<form action='/page3B.html' method='get'>";
-        html = html + "<button type='reset' style='position: absolute; top: 10px; right: 10px; '>Reset</button>";
+        html = html + "<button type='reset' style='position: absolute; top: 10px; right: 10px; font-size: 20px' '>Reset</button>";
 
         //select dates
         html = html + "<strong>Select date range 1:</strong><br>";
@@ -116,7 +116,7 @@ public class PageST3B implements Handler {
         html = html + "<input type='checkbox' name='compareMetrics' value='sunshine'> Sunshine<br>";
         html = html + "<input type='checkbox' name='compareMetrics' value='cloudAmount'> Cloud Amount<br>";
 
-        html = html + "<br><br><button type='submit'>GO!</button>";
+        html = html + "<br><br><button type='submit' style='font-size: 30px'>GO!</button>";
         //html = "</form>";
 
         //END OF LEFT (FILTER)

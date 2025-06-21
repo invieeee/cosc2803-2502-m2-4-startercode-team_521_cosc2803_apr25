@@ -559,7 +559,7 @@ public class JDBCConnection {
             statement.setQueryTimeout(30);
 
             // The Query
-            String query = "SELECT DISTINCT StationID FROM WeatherStation ORDER BY StationID";
+            String query = "SELECT DISTINCT StationID FROM WeatherStation ORDER BY StationID ASC";
 
             // Get Result
             ResultSet results = statement.executeQuery(query);

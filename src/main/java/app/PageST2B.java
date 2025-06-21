@@ -75,7 +75,7 @@ public class PageST2B implements Handler {
         html = html + "<h2>Filter & Sort</h2>";
         //buttons etc. go here:
         html = html + "<form action='/page2B.html' method='get'>";
-        html = html + "<button type='reset' style='position: absolute; top: 10px; right: 10px; '>Reset</button>";
+        html = html + "<button type='reset' style='position: absolute; top: 10px; right: 10px; font-size: 20px'; '>Reset</button>";
         
 
         JDBCConnection jdbc = new JDBCConnection();
@@ -92,7 +92,7 @@ public class PageST2B implements Handler {
         html = html + jdbc.getAllStationIDsHTML("endStation");
         html = html + "</div>";
 
-       html = html + "<button>Add another range +</button>";
+       //html = html + "<button>Add another range +</button>";
 
         
        html = html + "<div style='display: flex; gap: 60px; margin-top: 50px; text-align: left;'>";
@@ -107,7 +107,7 @@ public class PageST2B implements Handler {
        html = html + "<input type='date' id='endDate' name='endDate' min='1970-01-01' max='2020-12-09'required><br><br>";
        html = html + "</div>";
 
-       html = html + "<label><input type='checkbox' id='summarise' name='summarise' value='true'> Summarise by State</label><br><br>";
+       html = html + "<label><input type='checkbox' id='summarise' name='summarise' value='true' style='font-size: 25px'> Summarise by State</label><br><br>";
 
 
 
@@ -116,7 +116,7 @@ public class PageST2B implements Handler {
 
         
 
-         html = html + "<br><br><button type='submit'>GO!</button>";
+         html = html + "<br><br><button type='submit' style='font-size: 30px'>GO!</button>";
 
         html = html + "</div>";
         html = html + "</form";

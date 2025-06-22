@@ -1584,13 +1584,3 @@ public String getClimateComparison(String startDate1, String endDate1, String st
         return html;
     }
 }
-
-
-
-
-
-
-
-
-
-

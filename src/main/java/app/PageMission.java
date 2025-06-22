@@ -34,8 +34,9 @@ import java.sql.Statement;
 
          // Add some Head information
          html = html + "<head>" + 
-                "<title>Our Mission</title>";
+                "<title>Our Mission</title>"; 
         html = html + "<meta charset=\"utf-8\">";
+
 
          // Add some CSS (external file)
          html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";

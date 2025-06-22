@@ -158,7 +158,7 @@ public class PageST2A implements Handler {
         html = html + "      </select>";
         html = html + "   </div>";
 
-        html = html + "   </br><button type='submit'>Submit</button>";
+        html = html + "   </br><button type='submit'>Go!</button>";
 
         html = html + "</form>";
 

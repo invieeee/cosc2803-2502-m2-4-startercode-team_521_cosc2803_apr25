@@ -143,7 +143,7 @@ public class PageST3A implements Handler {
         html = html + "</label>";
         html = html + "</div>";
 
-        html = html + "</br><button type='submit'>Submit</button>";
+        html = html + "</br><button type='submit'>Go!</button>";
 
         html = html + "</form>";
 

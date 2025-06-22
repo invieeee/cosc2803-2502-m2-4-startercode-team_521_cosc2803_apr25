@@ -78,7 +78,12 @@ public class PageST3C implements Handler {
                         html = html + "<div style='display: flex; gap: 60px; margin-top: 50px; text-align: left;'>";
                             html = html + "<label for='startDate'><strong>Select start Year:</strong></label><br>";
                             html = html + "<select type='date_drop' id='startDate' name='startDate' required><br><br>";
-                                html = html + "<option> 2005 </option>";
+
+                            ArrayList<Integer> years = jdbc.getYears(); 
+                            for (Integer temp : years) { 
+                                html = html + "<option>" + temp + "</option>";
+                            }
+
                             html = html + "</select>";
                         html = html + "</div>";
 
@@ -132,7 +137,11 @@ public class PageST3C implements Handler {
         html = html + "<div style='display: flex; gap: 60px; margin-top: 50px; text-align: left;'>";
         html = html + "<label for='station'><strong>Select Weather Station Location:</strong></label><br>";
         html = html + "<select type='station_drop' id='station' name='station' required><br><br>";
-        html = html + "<option> ESSENDON AIRPORT </option>";
+
+        ArrayList<String> locations = jdbc.getLocationNames();
+        for (String temp : locations) { 
+            html = html + "<option>" + temp.toLowerCase() + "</option>";
+        }
 
         html = html + "</select>";
         html = html + "</div>";

@@ -1375,7 +1375,7 @@ public class JDBCConnection {
                     compareString = "Positive Correlation"; 
                 }
                 else { 
-                    compareString = "Equal Correlation";
+                    compareString = "Neutral Correlation";
                 }
 
                 ArrayList<String> currRow = new ArrayList<>();
@@ -1406,49 +1406,95 @@ public class JDBCConnection {
             }
         }
 
-        //checking based on metric. 
-        // Integer compareIndex = 0; 
-
-        // for(int i = 0; i < data.size(); i++) { 
-        //     ArrayList<String> temp = data.get(i); 
-        //     String thismetric = temp.get(0); 
-        //     if (thismetric.equals(selectMetric)) { 
-        //         compareIndex = i; 
-        //         break;
-        //     }
-        // }
-
-        // for (int i = 0; i < data.size(); i++) { 
-        //     ArrayList<String> compare = data.get(compareIndex); 
-            
-        // }
-
-
         // Finally we return all of the flags     
         return data;
     }
 
+    public ArrayList<String> getLocationNames() { 
+        ArrayList<String> data = new ArrayList<>();
+        Connection connection = null;
 
+        try {
+            connection = DriverManager.getConnection(DATABASE);
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
 
+            // The Query
+            String query = "Select DISTINCT name from Location Order BY name asc ";
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            while (results.next()) {
+                // Lookup the columns we need
+                String  location = results.getString("name");
 
+                data.add(location);
+            }
+            
+            
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
 
+        // Finally we return all of the locations  
+        return data;
+    }
 
+public ArrayList<Integer> getYears() { 
+        ArrayList<Integer> data = new ArrayList<>();
+        Connection connection = null;
 
+        try {
+            connection = DriverManager.getConnection(DATABASE);
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
 
+            // The Query
+            String query = "Select DISTINCT [year ] as year from DateTime Order BY [year ] asc ";
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+            while (results.next()) {
+                // Lookup the columns we need
+                Integer year = results.getInt("year");
 
+                data.add(year);
+            }
+            
+            
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
+        // Finally we return all of the locations  
+        return data;
+}
 
 
 

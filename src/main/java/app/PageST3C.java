@@ -5,12 +5,6 @@ import java.util.ArrayList;
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
-
 /**
  * Example Index HTML class using Javalin
  * <p>
@@ -64,6 +58,10 @@ public class PageST3C implements Handler {
         html = html + """
             <div class='header'>
                 <h1>Similarities in Climate Metrics</h1>
+                <h4> This tool helps you uncover how different climate metrics relate to one another over time at a single 
+                weather station. By selecting a station, defining a time period, and choosing a reference metric (such as cloud cover), 
+                you can identify which other metrics have historically changed in similar ways. The system calculates the percentage 
+                changes and uses these trends to highlight correlated metrics—helping you explore potential causal relationships between climate variables.
             </div>
         """;
 
@@ -188,6 +186,7 @@ public class PageST3C implements Handler {
 
             if (results.isEmpty()) {
                 html = html + "<h2><i>No Results Found</i></h2>";
+                System.out.println(results);
             }
 
             else {
@@ -195,7 +194,8 @@ public class PageST3C implements Handler {
                 Integer incrementInt = Integer.valueOf(increment); 
 
                 html = html + "<h2>Results</h2>";
-                html = html + "<table border='1'><tr>";
+                html = html + "<h5> " + results.size() + " results found </h5>";
+                html = html + "<table border-collapse: collapse; border='1'><tr>";
                 html = html + "<th>Metric</th>";
                 html = html + "<th>Total (" + startDateInt + " - " + (startDateInt + incrementInt) + ")</th>";
                 html = html + "<th>Total (" + (startDateInt + incrementInt) + " - " + (startDateInt + incrementInt + incrementInt) + ")</th>";
@@ -203,8 +203,38 @@ public class PageST3C implements Handler {
                 for (ArrayList<String> row : results) {
                     
                     html = html + "<tr>";
-                    for (String val : row) {
-                        html = html + "<td>" + val + "</td>";
+                    for (int i = 0; i < row.size(); i++) {
+                        html = html + "<td>" + row.get(i); 
+                        if( i == 1 || i == 2) { 
+                            if (row.get(0).equals("Precipitation")) { 
+                                html = html + "mm </td>";
+                            }
+                            else if (row.get(0).equals("Evaporation")) {
+                                html = html + "mm </td>"; 
+                            }
+                            else if (row.get(0).equals("MaxTemp")) { 
+                                html = html + "C </td>";
+                            }
+                            else if (row.get(0).equals("MinTemp")) { 
+                                html = html + "C </td>";
+                            }
+                            else if (row.get(0).equals("Humidity")) {
+                                html = html + "% </td>";
+                            }
+                            else if(row.get(0).equals("Sunshine")) { 
+                                html = html + "hours </td>";
+                            }
+                            else if (row.get(0).equals("CloudAmount")) {
+                                html = html + "oktas </td>";
+                            }
+                        }
+                        else if(i == 3) { 
+                            html = html + "% </td>";
+                        }
+
+                        else { 
+                            html = html + "</td>";
+                        }
                     }
                     html = html + "</tr>";
                 }

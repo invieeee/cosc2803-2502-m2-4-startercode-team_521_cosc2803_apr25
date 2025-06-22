@@ -161,7 +161,7 @@ public class PageST3A implements Handler {
 
         if (metric_drop == null || station_drop == null || numWS_textbox == null || numWS_textbox == "" || start1_date == null || end1_date == null || start2_date == null ||
         end2_date == null) {
-            html = html + "<h2><i>No Results to shown for table 1</i></h2>";
+            html = html + "<h2><i>No Results shown for table 1</i></h2>";
         } else {
             html = html + "<h3>Table 1</h3>";
             html = html + "<table border='1' style='border-collapse: collapse;''>";

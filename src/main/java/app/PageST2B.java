@@ -63,6 +63,7 @@ public class PageST2B implements Handler {
         html = html + """
             <div class='header'>
                 <h1>Climate Metrics (subtask 2B)</h1>
+                <h4>This page can show you the way certain metrics such as rainfall, max temp, etc. have changed over the years due to climate change. Simply follow the instructions and select the necessary items, after which a table will appear on the right.</h4>
             </div>
         """;
 
@@ -118,8 +119,7 @@ public class PageST2B implements Handler {
         
 
         html = html + "<br><br><button type='submit' style='font-size: 30px'>GO!</button>";
-        html = html + "<p><i>This page can show you the way certain metrics such as rainfall, max temp, etc. have changed over the years due to climate change. Simply follow the instructions and select the necessary items, after which a table will appear on the right.</i></p>";
-
+        
 
 
         html = html + "</div>";

@@ -79,6 +79,8 @@ public class PageST3A implements Handler {
         //html for form
         html = html + "<form action='/page3A.html' method='post'>";
 
+        html = html + "<button type='reset' style='position: absolute; top: 10px; right: 10px;'>Reset</button>";
+
         //JDBC Connection
         JDBCConnection jdbc = new JDBCConnection();
         
@@ -145,7 +147,6 @@ public class PageST3A implements Handler {
 
         html = html +"<div style='display:flex; flex-direction:column; flex-grow:8;'>";
 
-        //Get the Form Data
         String metric_drop = context.formParam("metric_drop");
         String station_drop = context.formParam("station_drop");
         String numWS_textbox = context.formParam("numWS_textbox");
@@ -156,10 +157,8 @@ public class PageST3A implements Handler {
 
         if (metric_drop == null || station_drop == null || numWS_textbox == null || numWS_textbox == "" || start1_date == null || end1_date == null || start2_date == null ||
         end2_date == null) {
-            // If NULL, nothing to show, therefore we make some "no results" HTML
             html = html + "<h2><i>No Results to shown for table 1</i></h2>";
         } else {
-            // If NOT NULL, then lookup the movie by type
             html = html + "<h3>Table 1</h3>";
             html = html + "<table border='1' style='border-collapse: collapse;''>";
             html = html + "<tr>";
@@ -212,7 +211,6 @@ public class PageST3A implements Handler {
 
     public String getWS3HTML(String metric_drop, String station, String start1, String end1, String start2, String end2, String numWS) {
 
-        // Create the ArrayList to return - of Strings for the movie titles
         String html = "";
 
         // Setup the variable for the JDBC connection
@@ -318,7 +316,6 @@ public class PageST3A implements Handler {
             }
         }
 
-        // Finally we return all of the movie titles
         return html;
     }
 

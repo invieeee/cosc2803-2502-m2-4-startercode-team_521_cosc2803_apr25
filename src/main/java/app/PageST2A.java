@@ -171,13 +171,11 @@ public class PageST2A implements Handler {
         String T2_drop = context.formParam("T2_drop");
         String sort1_drop = context.formParam("sort1_drop");
         String sort2_drop = context.formParam("sort2_drop");
-        // String state_drop = context.queryParam("state_drop");
+        
         if (state_drop == null || latStart_textbox == null || latStart_textbox == "" || latEnd_textbox == null || latEnd_textbox 
         == "") {
-            // If NULL, nothing to show, therefore we make some "no results" HTML
             html = html + "<h2><i>No Results to shown for table 1</i></h2>";
         } else {
-            // If NOT NULL, then lookup the movie by type!
             html = html + "<h3>Table 1</h3>";
             html = html + "<table border='1' style='border-collapse: collapse;'>";
             html = html + "<th>Site</th>";
@@ -190,10 +188,8 @@ public class PageST2A implements Handler {
 
         if (state_drop == null || latStart_textbox == null || latStart_textbox == "" || latEnd_textbox == null || latEnd_textbox 
         == "" || metric_drop == null) {
-            // If NULL, nothing to show, therefore we make some "no results" HTML
             html = html + "<h2><i>No Results to shown for table 2</i></h2>";
         } else {
-            // If NOT NULL, then lookup the movie by type!
             html = html + "<h3>Table 2</h3>";
             html = html + "<table border='1' style='border-collapse: collapse;'>";
             html = html + "<th>Region</th>";
@@ -242,7 +238,6 @@ public class PageST2A implements Handler {
      
     public String getWS1HTML(String state, String latStart, String latEnd, String T1, String sort1) {
 
-        // Create the ArrayList to return - of Strings for the movie titles
         String html = "";
 
         // Setup the variable for the JDBC connection
@@ -296,13 +291,11 @@ public class PageST2A implements Handler {
             }
         }
 
-        // Finally we return all of the movie titles
         return html;
     }
 
     public String getWS2HTML(String state, String latStart, String latEnd, String metric, String T2, String sort2) {
 
-        // Create the ArrayList to return - of Strings for the movie titles
         String html = "";
 
         // Setup the variable for the JDBC connection
@@ -368,7 +361,6 @@ public class PageST2A implements Handler {
             }
         }
 
-        // Finally we return all of the movie titles
         return html;
     }
 

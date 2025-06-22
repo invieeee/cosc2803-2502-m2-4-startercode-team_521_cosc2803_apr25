@@ -108,7 +108,7 @@ public class PageEquip implements Handler {
 
         // Finally we can print out all of the quality flags
         html = html + """
-            <table>
+            <table border=1>
                 <tr>
                     <th> Data Type </th> 
                     <th> Description </th>
@@ -127,7 +127,7 @@ public class PageEquip implements Handler {
 
         html = html + "<h1 style='margin-top: 20px;'>All datasets in the climate database</h1>";
         html = html + """
-            <table>
+            <table border=1;>
                 <tr>
                     <th> Data Type </th> 
                     <th> Description </th>

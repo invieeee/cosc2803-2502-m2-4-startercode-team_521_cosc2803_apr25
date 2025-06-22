@@ -71,7 +71,6 @@ img.top-image {
  
  /*Will be entered soon*/
 
- /*------------------ST2A Unique Elements----------------------------*/
  
 
  /*------------------PageEquip Unique Elements------------------------*/
@@ -90,10 +89,10 @@ img.top-image {
    text-align: center;
    width: 32%;
    padding: 10px;
-   background-color: rgb(220, 243, 221);
-   box-shadow: 0px 0px 10px 6px rgba(112, 112, 112, 0.75);
-   -webkit-box-shadow: 0px 0px 10px 6px rgba(112, 112, 112, 0.75);
-   -moz-box-shadow: 0px 0px 10px 6px rgba(112, 112, 112, 0.75);
+   background-color: rgb(247, 248, 247);
+   box-shadow: 0px 0px 5px 3px rgba(112, 112, 112, 0.75);
+   -webkit-box-shadow: 0px 0px 5px 3px rgba(112, 112, 112, 0.75);
+   -moz-box-shadow: 0px 0px 5px 3px rgba(112, 112, 112, 0.75);
    border-radius: 10px;
  }
 

@@ -108,6 +108,7 @@ public class PageST2B implements Handler {
        html = html + "</div>";
 
        html = html + "<label><input type='checkbox' id='summarise' name='summarise' value='true' style='font-size: 25px'> Summarise by State</label><br><br>";
+       
 
 
 
@@ -116,7 +117,10 @@ public class PageST2B implements Handler {
 
         
 
-         html = html + "<br><br><button type='submit' style='font-size: 30px'>GO!</button>";
+        html = html + "<br><br><button type='submit' style='font-size: 30px'>GO!</button>";
+        html = html + "<p><i>This page can show you the way certain metrics such as rainfall, max temp, etc. have changed over the years due to climate change. Simply follow the instructions and select the necessary items, after which a table will appear on the right.</i></p>";
+
+
 
         html = html + "</div>";
         html = html + "</form";

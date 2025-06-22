@@ -117,6 +117,10 @@ public class PageST3B implements Handler {
         html = html + "<input type='checkbox' name='compareMetrics' value='cloudAmount'> Cloud Amount<br>";
 
         html = html + "<br><br><button type='submit' style='font-size: 30px'>GO!</button>";
+
+        html = html + "<p style='font-weight: normal; font-style: italic;'>This page can show you the way certain metrics such as rainfall, max temp, etc. from one date range behave compared to other metrics from a different date range. It will also calculate the percent change between metrics.</p>";
+        
+
         //html = "</form>";
 
         //END OF LEFT (FILTER)

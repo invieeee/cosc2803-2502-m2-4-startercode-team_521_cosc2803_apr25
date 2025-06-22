@@ -178,7 +178,7 @@ public class PageST2A implements Handler {
         
         if (state_drop == null || latStart_textbox == null || latStart_textbox == "" || latEnd_textbox == null || latEnd_textbox 
         == "") {
-            html = html + "<h2><i>No Results shown for table 1</i></h2>";
+            html = html + "<h2><i>No results shown for table 1</i></h2>";
         } else {
             html = html + "<h3>Table 1</h3>";
             html = html + "<table border='1' style='border-collapse: collapse;'>";
@@ -192,7 +192,7 @@ public class PageST2A implements Handler {
 
         if (state_drop == null || latStart_textbox == null || latStart_textbox == "" || latEnd_textbox == null || latEnd_textbox 
         == "" || metric_drop == null) {
-            html = html + "<h2><i>No Results shown for table 2</i></h2>";
+            html = html + "<h2><i>No results shown for table 2</i></h2>";
         } else {
             html = html + "<h3>Table 2</h3>";
             html = html + "<table border='1' style='border-collapse: collapse;'>";

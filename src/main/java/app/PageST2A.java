@@ -75,9 +75,11 @@ public class PageST2A implements Handler {
         html = html + "<div style= 'display: flex;'>";
         html = html + "<div style= 'text-align: left; width: 35%; background-color: #e0f7fa; padding: 20px; margin: 10px 10px; position: relative; box-shadow:0 0 5px grey;'>";
 
-        html = html + "<h3>Filter & Sort</h3>";
+        html = html + "<h2>Filter</h2>";
         
         html = html + "<form action='/page2A.html' method='post'>";
+
+        html = html + "<button type='reset' style='position: absolute; top: 10px; right: 10px;'>Reset</button>";
         
         html = html + "   <div class='form-group'>";
         html = html + "      <label for='state_drop'>Select the state (Dropdown)</label>";
@@ -94,12 +96,12 @@ public class PageST2A implements Handler {
         html = html + "   </div>";
 
         html = html + "   <div class='form-group'>";
-        html = html + "      <label for='latStart_textbox'>Select the start latitude (Textbox)</label>";
+        html = html + "      <label for='latStart_textbox'>Select a start latitude (Textbox)</label>";
         html = html + "      <input class='form-control' id='latStart_textbox' name='latStart_textbox'>";
         html = html + "   </div>";
 
         html = html + "   <div class='form-group'>";
-        html = html + "      <label for='latitude_textbox'>Select the end latitude (Textbox)</label>";
+        html = html + "      <label for='latEnd_textbox'>Select an end latitude (Textbox)</label>";
         html = html + "      <input class='form-control' id='latEnd_textbox' name='latEnd_textbox'>";
         html = html + "   </div>";
 
@@ -107,39 +109,23 @@ public class PageST2A implements Handler {
         html = html + "      <label for='metric_drop'>Select the metric (Dropdown)</label>";
         html = html + "      <select id='metric_drop' name='metric_drop'>";
 
-        //ArrayList<String> metrics = jdbc.getAllMetrics();
         html = html + jdbc.getMetrics();
-
-        /*for (String metric: metrics) {
-            html = html + "<option>" + metric + "</option>";
-        }*/
 
         html = html + "      </select>";
         html = html + "   </div>";
 
+        html = html + "<h2>Sort - Table 1</h2>";
         html = html + "   <div class='form-group'>";
-        html = html + "      <label for='T1_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <label for='T1_drop'>Select a column to sort (Dropdown)</label>";
         html = html + "      <select id='T1_drop' name='T1_drop'>";
 
-        /*for (String metric: metrics) {
-            html = html + "<option>" + metric + "</option>";
-        }*/
         html = html + jdbc.T1Columns();
 
         html = html + "      </select>";
         html = html + "   </div>";
 
         html = html + "   <div class='form-group'>";
-        html = html + "      <label for='T2_drop'>Select which column to sort by (Dropdown)</label>";
-        html = html + "      <select id='T2_drop' name='T2_drop'>";
-
-        html = html + jdbc.T2Columns();
-
-        html = html + "      </select>";
-        html = html + "   </div>";
-
-        html = html + "   <div class='form-group'>";
-        html = html + "      <label for='sort1_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <label for='sort1_drop'>Sort the column by (Dropdown)</label>";
         html = html + "      <select id='sort1_drop' name='sort1_drop'>";
 
         html = html + "<option value='asc'>Ascending</option>";
@@ -148,8 +134,18 @@ public class PageST2A implements Handler {
         html = html + "      </select>";
         html = html + "   </div>";
 
+        html = html + "<h2>Sort - Table 2</h2>";
         html = html + "   <div class='form-group'>";
-        html = html + "      <label for='sort2_drop'>Select which column to sort by (Dropdown)</label>";
+        html = html + "      <label for='T2_drop'>Select a column to sort (Dropdown)</label>";
+        html = html + "      <select id='T2_drop' name='T2_drop'>";
+
+        html = html + jdbc.T2Columns();
+
+        html = html + "      </select>";
+        html = html + "   </div>";
+
+        html = html + "   <div class='form-group'>";
+        html = html + "      <label for='sort2_drop'>Sort the column by (Dropdown)</label>";
         html = html + "      <select id='sort2_drop' name='sort2_drop'>";
 
         html = html + "<option value='asc'>Ascending</option>";
@@ -183,7 +179,7 @@ public class PageST2A implements Handler {
         } else {
             // If NOT NULL, then lookup the movie by type!
             html = html + "<h3>Table 1</h3>";
-            html = html + "<table>";
+            html = html + "<table border='1' style='border-collapse: collapse;'>";
             html = html + "<th>Site</th>";
             html = html + "<th>Name</th>";
             html = html + "<th>Region</th>";
@@ -199,7 +195,7 @@ public class PageST2A implements Handler {
         } else {
             // If NOT NULL, then lookup the movie by type!
             html = html + "<h3>Table 2</h3>";
-            html = html + "<table>";
+            html = html + "<table border='1' style='border-collapse: collapse;'>";
             html = html + "<th>Region</th>";
             html = html + "<th>No. Of Weather Stations</th>";
             html = html + "<th>" + metric_drop + "</th>";
@@ -215,8 +211,8 @@ public class PageST2A implements Handler {
         // Footer
         html = html + """
             <div class='footer'>
-                <h2>What would you like to see next...</h2>
-                <div style='display:flex; flex-direction: row; gap: 20px;'>
+                <h2 style='text-align:left;'>What would you like to see next...</h2>
+                <div style='display:flex; flex-direction: row; gap: 20px; text-align:left;'>
                 <div style='display:flex; flex-direction: column;'>
                 <a href='/'>Homepage</a></br>
                 <a href='mission.html'>Our Mission</a></br>
@@ -272,13 +268,13 @@ public class PageST2A implements Handler {
                 String site = results.getString("site");
                 String name = results.getString("name");
                 String region = results.getString("region");
-                String lat = results.getString("lat");
+                double lat = results.getDouble("lat");
 
                 html = html + "<tr>";
                 html = html + "<td>" + site + "</td>";
                 html = html + "<td>" + name + "</td>";
                 html = html + "<td>" + region + "</td>";
-                html = html + "<td>" + lat + "</td>";
+                html = html + "<td>" + String.format("%.2f", lat) + "</td>";
                 html = html + "</tr>";
             
             }
@@ -345,12 +341,12 @@ public class PageST2A implements Handler {
             while (results.next()) {
                 String region = results.getString("region");
                 String numWS = results.getString("numWS");
-                String AVGmetric = results.getString("AVGmetric");
+                double AVGmetric = results.getDouble("AVGmetric");
 
                 html = html + "<tr>";
                 html = html + "<td>" + region + "</td>";
                 html = html + "<td>" + numWS + "</td>";
-                html = html + "<td>" + AVGmetric + "</td>";
+                html = html + "<td>" + String.format("%.2f", AVGmetric) + "</td>";
                 html = html + "</tr>";
             
             }

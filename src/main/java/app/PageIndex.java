@@ -79,7 +79,7 @@ public class PageIndex implements Handler {
         html = html + "<div class='content'>";
 
         html = html + "<div style='display: flex; justify-content: space-around; margin-top: 20px;'>";
-        html = html + "<div style='width: 95%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #ffffff;'>";
+        html = html + "<div style='width: 95%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #ffffff; border-radius: 10px;'>";
 
         // Add HTML for the description about website
         html = html + """
@@ -104,11 +104,11 @@ public class PageIndex implements Handler {
         html = html +"</div>" + "</div>";
 
         html = html + "<div style='display: flex; flex-direction: row; justify-content: space-around; margin-top: 20px;'>";
-        html = html + "<div style='width: 45%; padding: 80px 0; box-shadow: 0 0 5px grey; background-color: #ffffff;'>";
+        html = html + "<div style='width: 45%; padding: 80px 0; box-shadow: 0 0 5px grey; background-color: #ffffff; border-radius: 10px;'>";
         html = html + "<h2>Data is available from </br>the year 1970 to 2020!</h2>";
         html = html + "</div>";
 
-        html = html +     "<div style='width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #ffffff;'>";
+        html = html +     "<div style='width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #ffffff; border-radius:10px'>";
 
         //Add HTML for the year range for available data and highlighted topics
         html = html + """
@@ -128,7 +128,7 @@ public class PageIndex implements Handler {
         html = html + "</div>" + "</div>";
 
         html = html + "<div style='display: flex; justify-content: space-around; margin-top: 20px;'>";
-        html = html + "<div style='width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #ffffff;'>";
+        html = html + "<div style='width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #ffffff; border-radius: 10px;'>";
 
         // Get the ArrayList of Strings of all FLAGs
         ArrayList<String> flagNames = getFlags();
@@ -147,15 +147,15 @@ public class PageIndex implements Handler {
 
         html = html + "</div>";
 
-        html = html + "<div style='color: white; width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #1D4542;'>";
+        html = html + "<div style='color: white; width: 45%; padding: 20px; box-shadow: 0 0 5px grey; background-color: #1D4542; border-radius: 10px;'>";
 
         //Add HTML for weather station with lowest temp
-        String WSLowTemp = jdbc.WSLowTemp();
+        String WSLowTemp = jdbc.LowestTemperature();
         //String WSHighTemp = WSHighTemp();
         html = html + "<h3>Weather station that has the lowest recorded temperature: </h3>" + WSLowTemp;
 
         //Add HTML for weather station with the highest rainfall
-        String WSHighRain = jdbc.WSHighRain();
+        String WSHighRain = jdbc.HighestRainfall();
         html = html + "<h3> Weather station that has the highest recorded rainfall measurement: </h3>" + WSHighRain;
 
         html = html + "</div>" + "</div>";

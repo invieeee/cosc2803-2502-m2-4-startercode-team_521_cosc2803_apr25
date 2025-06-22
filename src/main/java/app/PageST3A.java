@@ -105,30 +105,34 @@ public class PageST3A implements Handler {
         html = html + "   </div>";
 
         html = html + "<div class='form-group'>";
-        html = html + "<label for='numWS_textbox'>Select the number of stations to compare with (Textbox)</label>";
+        html = html + "<label for='numWS_textbox'>Select the no. of stations to compare with (Textbox)</label>";
         html = html + "<input class='form-control' id='numWS_textbox' name='numWS_textbox'>";
         html = html + "</div>";
 
+        html = html + "<h3>First Date Range</h3>";
+
         html = html + "<div class='form-group'>";
-        html = html + "<label for='start1_date'>Select the first start date (Dropdown) </label>";
+        html = html + "<label for='start1_date'>Select first start date (Date) </label>";
         html = html + "<input type='date' id='start1_date' name='start1_date' min='1970-01-01' max='2020-12-09'>";
         html = html + "</label>";
         html = html + "</div>";
 
         html = html + "<div class='form-group'>";
-        html = html + "<label for='end1_date'>Select the first end date (Dropdown) </label>";
+        html = html + "<label for='end1_date'>Select first end date (Date) </label>";
         html = html + "<input type='date' id='end1_date' name='end1_date' min='1970-01-01' max='2020-12-09'>";
         html = html + "</label>";
         html = html + "</div>";
 
+        html = html + "<h3>Second Date Range</h3>";
+
         html = html + "<div class='form-group'>";
-        html = html + "<label for='start2_date'>Select the second start date (Dropdown) </label>";
+        html = html + "<label for='start2_date'>Select second start date (Date) </label>";
         html = html + "<input type='date' id='start2_date' name='start2_date' min='1970-01-01' max='2020-12-09'>";
         html = html + "</label>";
         html = html + "</div>";
 
         html = html + "<div class='form-group'>";
-        html = html + "<label for='end2_date'>Select the second end date (Dropdown) </label>";
+        html = html + "<label for='end2_date'>Select second end date (Date) </label>";
         html = html + "<input type='date' id='end2_date' name='end2_date' min='1970-01-01' max='2020-12-09'>";
         html = html + "</label>";
         html = html + "</div>";
@@ -155,16 +159,19 @@ public class PageST3A implements Handler {
             // If NULL, nothing to show, therefore we make some "no results" HTML
             html = html + "<h2><i>No Results to shown for table 1</i></h2>";
         } else {
-            // If NOT NULL, then lookup the movie by type!
+            // If NOT NULL, then lookup the movie by type
             html = html + "<h3>Table 1</h3>";
-            html = html + "<table>";
+            html = html + "<table border='1' style='border-collapse: collapse;''>";
+            html = html + "<tr>";
             html = html + "<th>Weather Station</th>";
-            html = html + "<th>Average1</th>";
-            html = html + "<th>Average2</th>";
+            html = html + "<th>Average " + metric_drop + " from " + start1_date + " to " + end1_date + "</th>";
+            html = html + "<th>Average " + metric_drop + " from " + start2_date + " to " + end2_date + "</th>";
             html = html + "<th>%Change</th>";
             html = html + "<th>Difference</th>";
+            html = html + "</tr>";
             html = html + getWS3HTML(metric_drop, station_drop, start1_date, end1_date, start2_date, end2_date, numWS_textbox);
             html = html + "</table>";
+            html = html + "</br>";
         }
 
         html = html +"</div>";
@@ -175,8 +182,8 @@ public class PageST3A implements Handler {
         // Footer
        html = html + """
             <div class='footer'>
-                <h2>What would you like to see next...</h2>
-                <div style='display:flex; flex-direction: row; gap: 20px;'>
+                <h2 style='text-align:left;'>What would you like to see next...</h2>
+                <div style='display:flex; flex-direction: row; gap: 20px; text-align:left;'>
                 <div style='display:flex; flex-direction: column;'>
                 <a href='/'>Homepage</a></br>
                 <a href='mission.html'>Our Mission</a></br>
@@ -245,21 +252,21 @@ public class PageST3A implements Handler {
             ResultSet results = statement.executeQuery(query1);
             System.out.println(results);
 
-            String change = "";
+            double change = 0;
 
             while (results.next()) {
                 String ws = results.getString("name");
-                String avg1 = results.getString("avgref1");
-                String avg2 = results.getString("avgref2");
-                change = results.getString("rateref");
-                String difference = results.getString("diff");
+                double avg1 = results.getDouble("avgref1");
+                double avg2 = results.getDouble("avgref2");
+                change = results.getDouble("rateref");
+                double difference = results.getDouble("diff");
 
                 html = html + "<tr>";
                 html = html + "<td>" + ws + "</td>";
-                html = html + "<td>" + avg1 + "</td>";
-                html = html + "<td>" + avg2 + "</td>";
-                html = html + "<td>" + change + "</td>";
-                html = html + "<td>" + difference + "</td>";
+                html = html + "<td>" + String.format("%.2f", avg1) + "</td>";
+                html = html + "<td>" + String.format("%.2f", avg2) + "</td>";
+                html = html + "<td>" + String.format("%.2f%%%n", change) + "</td>";
+                html = html + "<td>" + String.format("%.2f%%%n", difference) + "</td>";
                 html = html + "</tr>";
             
             }
@@ -279,17 +286,17 @@ public class PageST3A implements Handler {
 
             while (results.next()) {
                 String ws = results.getString("name");
-                String avg1 = results.getString("avgref1");
-                String avg2 = results.getString("avgref2");
-                String change1 = results.getString("rateref");
-                String difference1 = results.getString("diff");
+                double avg1 = results.getDouble("avgref1");
+                double avg2 = results.getDouble("avgref2");
+                double change1 = results.getDouble("rateref");
+                double difference1 = results.getDouble("diff");
 
                 html = html + "<tr>";
                 html = html + "<td>" + ws + "</td>";
-                html = html + "<td>" + avg1 + "</td>";
-                html = html + "<td>" + avg2 + "</td>";
-                html = html + "<td>" + change1 + "</td>";
-                html = html + "<td>" + difference1 + "</td>";
+                html = html + "<td>" + String.format("%.2f", avg1) + "</td>";
+                html = html + "<td>" + String.format("%.2f", avg2) + "</td>";
+                html = html + "<td>" + String.format("%.2f%%%n", change1) + "</td>";
+                html = html + "<td>" + String.format("%.2f%%%n", difference1) + "</td>";
                 html = html + "</tr>";
             
             }

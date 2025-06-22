@@ -384,9 +384,11 @@ public class JDBCConnection {
         return html;
     }
 
-    public String WSLowTemp() {
+
+    /*-----------------------------JDBCConnection for PageIndex--------------------------- */
+    public String LowestTemperature() {
         // Create the ArrayList of FLAG objects to return
-        String WSLowTemp="";
+        String LowestTemperature = "";
 
         // Setup the variable for the JDBC connection
         Connection connection = null;
@@ -401,7 +403,7 @@ public class JDBCConnection {
 
             // The Query
             String query = """
-                        SELECT l.name FROM LOCATION As l
+                        SELECT l.name AS WSLow, MIN(ws.mintemp) AS MinTemp FROM LOCATION As l
                         JOIN WEATHERSTATION AS ws ON l.site = ws.stationid
                         WHERE ws.mintemp in (
                         SELECT MIN(mintemp)
@@ -411,7 +413,10 @@ public class JDBCConnection {
             // Get Result
             ResultSet results = statement.executeQuery(query);
 
-            WSLowTemp = results.getString(1);
+            String WSLowTemp = results.getString("WSLow");
+            String LowTemp = results.getString("MinTemp");
+
+            LowestTemperature = WSLowTemp + ", " + LowTemp + "\u00B0C";
             
             // Close the statement because we are done with it
             statement.close();
@@ -431,12 +436,12 @@ public class JDBCConnection {
         }
 
         // Finally we return all of the flags
-        return WSLowTemp;
+        return LowestTemperature;
     }
 
-    public String WSHighRain() {
+    public String HighestRainfall() {
         // Create the ArrayList of FLAG objects to return
-        String WSHighRain="";
+        String HighestRainfall="";
 
         // Setup the variable for the JDBC connection
         Connection connection = null;
@@ -451,7 +456,7 @@ public class JDBCConnection {
 
             // The Query
             String query = """
-                        SELECT l.name
+                        SELECT l.name AS WSHighRain, MAX(ws.precipitation) AS HighRain
                         FROM LOCATION As l
                         JOIN WEATHERSTATION AS ws ON l.site = ws.stationid
                         WHERE ws.precipitation in (
@@ -462,7 +467,10 @@ public class JDBCConnection {
             // Get Result
             ResultSet results = statement.executeQuery(query);
 
-            WSHighRain = results.getString(1);
+            String WSHighRain = results.getString("WSHighRain");
+            String HighRain = results.getString("HighRain");
+
+            HighestRainfall = WSHighRain + ", " + HighRain + "mm";
             
             // Close the statement because we are done with it
             statement.close();
@@ -482,8 +490,10 @@ public class JDBCConnection {
         }
 
         // Finally we return all of the flags
-        return WSHighRain;
+        return HighestRainfall;
     }
+
+/*---------------------------------End of JDBCConnection for PageIndex----------------------- */
 
     public String getStudentsHTML(String subtask) {
 

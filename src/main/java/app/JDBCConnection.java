@@ -1288,32 +1288,32 @@ public class JDBCConnection {
 
             // The Query
             query += "WITH sumData1 AS (";
-            query += "SELECT stationID, date, sum(Precipitation) AS Precipitation, sum(evaporation) AS evap,";
-            query += "sum(MaxTemp) AS max, sum(MinTemp) AS min, sum(Sunshine) AS sun, ";
-            query += "sum(humid00 + humid03 + humid06 + humid09 + humid12 + humid15 + humid18 + humid21) AS humid, ";
-            query += "sum(OKTA03 + OKTA06 + OKTA09 + OKTA12 + OKTA15 + OKTA18 + OKTA21) AS cloud ";
+            query += "SELECT stationID, date, AVG(Precipitation) AS Precipitation, AVG(evaporation) AS evap,";
+            query += "AVG(MaxTemp) AS max, AVG(MinTemp) AS min, AVG(Sunshine) AS sun, ";
+            query += "AVG((humid00 + humid03 + humid06 + humid09 + humid12 + humid15 + humid18 + humid21)/8) AS humid, ";
+            query += "AVG((OKTA00 + OKTA03 + OKTA06 + OKTA09 + OKTA12 + OKTA15 + OKTA18 + OKTA21)/8) AS cloud ";
             query += "FROM weatherStation AS ws JOIN location as l on ws.stationid = l.site "; 
-            query += "WHERE l.name = '" + station + "' AND ws.Date > '" + dates.get(0) + "' AND ws.Date < '" + dates.get(1) + "' ";
+            query += "WHERE l.name = '" + station.toUpperCase() + "' AND ws.Date > '" + dates.get(0) + "' AND ws.Date < '" + dates.get(1) + "' ";
             query += "),";
 
             query += "sumData2 AS (";
-            query += "SELECT stationID, date, sum(Precipitation) AS Precipitation, sum(evaporation) AS evap,";
-            query += "sum(MaxTemp) AS max, sum(MinTemp) AS min, sum(Sunshine) AS sun, ";
-            query += "sum(humid00 + humid03 + humid06 + humid09 + humid12 + humid15 + humid18 + humid21) AS humid, ";
-            query += "sum(OKTA03 + OKTA06 + OKTA09 + OKTA12 + OKTA15 + OKTA18 + OKTA21) AS cloud ";
+            query += "SELECT stationID, date, AVG(Precipitation) AS Precipitation, AVG(evaporation) AS evap,";
+            query += "AVG(MaxTemp) AS max, AVG(MinTemp) AS min, AVG(Sunshine) AS sun, ";
+            query += "AVG((humid00 + humid03 + humid06 + humid09 + humid12 + humid15 + humid18 + humid21)/8) AS humid, ";
+            query += "AVG((OKTA00 + OKTA03 + OKTA06 + OKTA09 + OKTA12 + OKTA15 + OKTA18 + OKTA21)/8) AS cloud ";
             query += "FROM weatherStation AS ws JOIN location as l on ws.stationid = l.site "; 
-            query += "WHERE l.name = '" + station + "' AND ws.Date > '" + dates.get(1) + "' AND ws.Date < '" + dates.get(2) + "' ";
+            query += "WHERE l.name = '" + station.toUpperCase() + "' AND ws.Date > '" + dates.get(1) + "' AND ws.Date < '" + dates.get(2) + "' ";
             query += "), ";
 
             query += """
                     compare AS (
-                        SELECT round(sd1.Precipitation, 2) AS Precipitation1, round(sd2.Precipitation, 2) AS Precipitation2, round( ( (sd2.Precipitation - sd1.Precipitation) / sd1.Precipitation), 2) * 100 AS PrecipitationChange,
-                            round(sd1.evap, 2) AS Evap1, round(sd2.evap, 2) AS Evap2, round( ( (sd2.evap - sd1.evap) / sd1.evap), 2) * 100 AS EvaporationChange,
-                            round(sd1.max, 2) AS MaxTemp1, round(sd2.max, 2) AS MaxTemp2, round( ( (sd2.max - sd1.max) / sd1.max), 2) * 100 AS MaxTempChange,
-                            round(sd1.min, 2) AS MinTemp1, round(sd2.min, 2) AS MinTemp2, round( ( (sd2.min - sd1.min) / sd1.min), 2) * 100 AS MinTempChange,
-                            round(sd1.sun, 2) AS Sun1, round(sd2.sun, 2) AS Sun2, round( ( (sd2.sun - sd1.sun) / sd1.sun), 2) * 100 AS SunshineChange,
-                            round(sd1.humid, 2) AS Humid1, round(sd2.humid, 2) AS Humid2, round( ( (sd2.humid - sd1.humid) / sd1.humid), 2) * 100 AS HumidityChange,
-                            round(sd1.cloud, 2) AS Cloud1, round(sd2.cloud, 2) AS Cloud2, round( ( (sd2.cloud - sd1.cloud) / sd1.cloud), 2) * 100 AS CloudAmountChange
+                        SELECT round(sd1.Precipitation, 2) AS Precipitation1, round(sd2.Precipitation, 2) AS Precipitation2, round( ( (sd2.Precipitation - sd1.Precipitation) / sd1.Precipitation) * 100, 2) AS PrecipitationChange,
+                            round(sd1.evap, 2) AS Evap1, round(sd2.evap, 2) AS Evap2, round( ( (sd2.evap - sd1.evap) / sd1.evap) * 100 , 2) AS EvaporationChange,
+                            round(sd1.max, 2) AS MaxTemp1, round(sd2.max, 2) AS MaxTemp2, round( ( (sd2.max - sd1.max) / sd1.max) * 100 , 2) AS MaxTempChange,
+                            round(sd1.min, 2) AS MinTemp1, round(sd2.min, 2) AS MinTemp2, round( ( (sd2.min - sd1.min) / sd1.min) * 100 , 2) AS MinTempChange,
+                            round(sd1.sun, 2) AS Sun1, round(sd2.sun, 2) AS Sun2, round( ( (sd2.sun - sd1.sun) / sd1.sun) * 100 , 2) AS SunshineChange,
+                            round(sd1.humid, 2) AS Humid1, round(sd2.humid, 2) AS Humid2, round( ( (sd2.humid - sd1.humid) / sd1.humid) * 100 , 2) AS HumidityChange,
+                            round(sd1.cloud, 2) AS Cloud1, round(sd2.cloud, 2) AS Cloud2, round( ( (sd2.cloud - sd1.cloud) / sd1.cloud) * 100 , 2) AS CloudAmountChange
                         FROM sumData1 AS sd1 JOIN sumdata2 AS sd2
                     ),
 
@@ -1348,20 +1348,19 @@ public class JDBCConnection {
                          WHERE CompareChange IS NOT NULL 
                          ORDER BY CompareChange
                     """;
-            
             // Get Result
             ResultSet results = statement.executeQuery(query);
             while (results.next()) {
                 // Lookup the columns we need
                 String  metric = results.getString("Metric");
-                int value1  = results.getInt("Value1");
-                int value2 = results.getInt("Value2"); 
-                int changePercent = results.getInt("ChangePercent");
-                int compareChange = results.getInt("CompareChange"); 
+                double value1  = results.getDouble("Value1");
+                double value2 = results.getDouble("Value2"); 
+                double changePercent = results.getDouble("ChangePercent");
+                double compareChange = results.getDouble("CompareChange"); 
                 
-                String value1String = Integer.toString(value1);
-                String value2String = Integer.toString(value2);
-                String changeString = Integer.toString(changePercent);
+                String value1String = Double.toString(value1);
+                String value2String = Double.toString(value2);
+                String changeString = Double.toString(changePercent);
                 String compareString;
 
 

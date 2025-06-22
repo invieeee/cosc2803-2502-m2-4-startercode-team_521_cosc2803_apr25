@@ -62,7 +62,7 @@ public class PageST3B implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>Subtask 3.B</h1>
+                <h1>Similar Metrics (Subtask 3B)</h1>
             </div>
         """;
 

@@ -56,7 +56,7 @@ public class PageST2C implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>Subtask 2.C</h1>
+                <h1>Climate Data Quality (Subtask 2.C)</h1>
             </div>
         """;
 

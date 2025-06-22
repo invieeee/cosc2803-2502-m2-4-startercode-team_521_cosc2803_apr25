@@ -62,7 +62,7 @@ public class PageST2B implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>Subtask 2.B</h1>
+                <h1>Climate Metrics (subtask 2B)</h1>
             </div>
         """;
 

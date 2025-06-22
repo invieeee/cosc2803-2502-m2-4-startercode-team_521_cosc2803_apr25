@@ -129,7 +129,7 @@ public class PageST2C implements Handler {
 
                     html = html + "</div>";
         
-                    html = html + "<br><br><button type='submit'>SUBMIT</button>";
+                    html = html + "<br><br><button type='submit'>GO!</button>";
                     html = html + "</form";
                 html = html + "</div>";
             html = html + "</div>";

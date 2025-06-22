@@ -62,7 +62,11 @@ public class PageST3A implements Handler {
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>Similarities In Weather Stations</h1>
+                <h1>Similarities In Weather Stations (Subtask 3A)</h1>
+                <h4>This tool allows you to have a deeper view of the issue 'climate change' happening at various territories by comparing a single (reference) weather station
+                with other similar weather stations over two periods of time. You can select a reference weather station, choose a climate metric (such as humidity or temperature) and number of stations you wish
+                to compare the reference station with as well as the two date ranges. The results displays the reference station and similar weather stations with the chosen metric compared
+                over two different periods of time (the ones that you have chosen). The rate of change and difference between the rates of change is also given.</h4>
             </div>
         """;
 

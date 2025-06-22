@@ -65,7 +65,7 @@ public class PageST2A implements Handler {
             <div class='header'>
                 <h1>Climate By Weather Station (Subtask 2A)</h1>
                 <h4>This tool allows you to explore the issue of climate change happening at certain geographical locations based on the weather stations
-                in the area or state. You can select a specific state, choose a climate metric (such as humidity or temperature) and latitudes as well 
+                in the area or state. You can select a specific state, choose a climate metric and latitudes as well 
                 as sort by column of choiceThe results displays the stations in the sites in the state, name of sites, region and latitude. A summary with 
                 the climate metric chosen is shown in the second table.</h4>
             </div>
